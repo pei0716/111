@@ -11,7 +11,7 @@ const routes: RouteRecordRaw[] = [
     name: 'Upload',
     component: () => import('@/views/UploadView.vue'),
     meta: {
-      title: '文件上传 - 患者围术期风险分析系统'
+      title: '文件上传 - 麻醉科围术期智能辅助决策与培训系统'
     }
   },
   {
@@ -19,7 +19,7 @@ const routes: RouteRecordRaw[] = [
     name: 'Result',
     component: () => import('@/views/ResultView.vue'),
     meta: {
-      title: '分析结果 - 患者围术期风险分析系统'
+      title: '分析结果 - 麻醉科围术期智能辅助决策与培训系统'
     }
   }
 ]

@@ -1,36 +1,55 @@
 <template>
   <div class="layout">
-    <header class="layout-header">
-      <div class="header-content">
-        <h1 class="system-title">患者围术期风险分析系统</h1>
-        <div class="header-actions">
-          <el-button text @click="showHelp">
-            <el-icon><QuestionFilled /></el-icon>
-            帮助文档
-          </el-button>
+    <Sidebar />
+    
+    <div class="layout-container" :class="{ collapsed: is_sidebar_collapsed }">
+      <header class="layout-header">
+        <div class="header-content">
+          <h1 class="system-title">麻醉科围术期智能辅助决策与培训系统</h1>
+          <div class="header-actions">
+            <el-button text @click="showHelp">
+              <el-icon><QuestionFilled /></el-icon>
+              帮助文档
+            </el-button>
+          </div>
         </div>
-      </div>
-    </header>
-    
-    <main class="layout-main">
-      <router-view />
-    </main>
-    
-    <footer class="layout-footer">
-      <div class="disclaimer">
-        <el-icon><WarningFilled /></el-icon>
-        <span>医疗免责声明：本系统分析结果仅供参考，不构成医疗建议。最终诊断和治疗方案请以临床医生判断为准。</span>
-      </div>
-      <div class="copyright">
-        © 2026 患者围术期风险分析系统 | 华为云码道(CodeArts)
-      </div>
-    </footer>
+      </header>
+      
+      <main class="layout-main">
+        <router-view />
+      </main>
+      
+      <footer class="layout-footer">
+        <div class="disclaimer">
+          <el-icon><WarningFilled /></el-icon>
+          <span>医疗免责声明：本系统分析结果仅供参考，不构成医疗建议。最终诊断和治疗方案请以临床医生判断为准。</span>
+        </div>
+        <div class="copyright">
+          © 2026 麻醉科围术期智能辅助决策与培训系统 | 华为云码道(CodeArts)
+        </div>
+      </footer>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
+import Sidebar from '@/components/Sidebar.vue'
+import { useNavigationStore } from '@/stores/navigation'
+import { menu_items } from '@/config/menuConfig'
+
+const route = useRoute()
+const router = useRouter()
+const navigation_store = useNavigationStore()
+
+const is_sidebar_collapsed = computed(() => navigation_store.sidebar_collapsed)
+
+watch(() => route.path, (new_path) => {
+  navigation_store.syncMenuFromRoute(new_path, menu_items)
+}, { immediate: true })
 
 const showHelp = () => {
   ElMessage.info('帮助文档功能开发中')
@@ -40,16 +59,28 @@ const showHelp = () => {
 <style scoped>
 .layout {
   display: flex;
-  flex-direction: column;
   min-height: 100vh;
   background-color: #f5f7fa;
 }
 
+.layout-container {
+  flex: 1;
+  margin-left: 240px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s;
+}
+
+.layout-container.collapsed {
+  margin-left: 64px;
+}
+
 .layout-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: white;
+  color: #303133;
   padding: 0 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e4e7ed;
 }
 
 .header-content {
@@ -65,6 +96,7 @@ const showHelp = () => {
   font-size: 20px;
   font-weight: 600;
   margin: 0;
+  color: #1e3c72;
 }
 
 .header-actions {
