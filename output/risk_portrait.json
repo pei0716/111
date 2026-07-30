@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "module": "患者围术期信息画像模块",
+  "patient_overview": {
+    "age": 58.0,
+    "sex": "女",
+    "weight_kg": 61.0,
+    "height_cm": 160.0,
+    "bmi": 23.8,
+    "bmi_source": "原始数据",
+    "asa_class": "II",
+    "surgery_name": "腹腔镜胆囊切除术（必要时按技术中情况调整）",
+    "surgery_urgency": null,
+    "underlying_diseases": "原发性高血压",
+    "allergy_history": "否认明确药物、食物及乳胶过敏史",
+    "medication_history": "美托洛尔（5 mg每日1次，长期口服）",
+    "previous_anesthesia": {
+      "had_anesthesia": false,
+      "complications": "未记录严重过敏、恶性高热、困难苏醒或术后谵妄",
+      "recovery": "平稳返回病房",
+      "ponv": null
+    }
+  },
+  "overall_risk_level": "高",
+  "data_completeness": {
+    "assessed_dimensions": 7,
+    "total_dimensions": 7,
+    "status": "完整"
+  },
+  "summary": "综合评估该患者围术期总体风险为高。主要关注循环系统风险（心电图异常，需心内科会诊），同时代谢（空腹血糖轻度升高）和术后恢复（ASA II级）存在中度风险。所有维度资料完整，无缺失信息，评估基于现有资料。",
+  "risk_dimensions": [
+    {
+      "dimension": "气道",
+      "risk_level": "中",
+      "overview": "气道风险评估为中度。Mallampati II级，条件较好，但仍需综合评估其他气道指标，准备常规气道管理工具。",
+      "findings": [
+        {
+          "rule_id": "RULE-AIRWAY-002",
+          "risk_level": "中",
+          "evidence": {
+            "mallampati": "II级"
+          },
+          "advice": "气道条件较好，但需评估其他气道指标，准备常规气道管理工具",
+          "basis_ids": [
+            "RULE-AIRWAY-002",
+            "KB-AIRWAY-001"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "循环",
+      "risk_level": "高",
+      "overview": "循环风险评估为高。因心电图异常，建议心内科会诊评估，术中进行加强心电监测。",
+      "findings": [
+        {
+          "rule_id": "RULE-CIRCULATION-004",
+          "risk_level": "高",
+          "evidence": {
+            "ecg_abnormal": "窦性心律；心电图正常；未见明确急性ST-T改变。"
+          },
+          "advice": "心电图异常，需心内科会诊评估，术中加强心电监测",
+          "basis_ids": [
+            "RULE-CIRCULATION-004",
+            "KB-CIRCULATION-003"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "呼吸",
+      "risk_level": "低",
+      "overview": "呼吸风险评估为低。呼吸频率正常，呼吸系统风险较低。",
+      "findings": [
+        {
+          "rule_id": "RULE-RESPIRATION-004",
+          "risk_level": "低",
+          "evidence": {
+            "rr": 18.0
+          },
+          "advice": "呼吸频率正常，呼吸系统风险较低",
+          "basis_ids": [
+            "RULE-RESPIRATION-004",
+            "KB-RESPIRATION-001"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "凝血",
+      "risk_level": "低",
+      "overview": "凝血风险评估为低。INR及血小板正常，出血风险较低。",
+      "findings": [
+        {
+          "rule_id": "RULE-COAGULATION-005",
+          "risk_level": "低",
+          "evidence": {
+            "inr": 1.02,
+            "platelet": 226.0
+          },
+          "advice": "凝血功能正常，出血风险较低",
+          "basis_ids": [
+            "RULE-COAGULATION-005",
+            "KB-COAGULATION-001",
+            "KB-COAGULATION-002"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "代谢",
+      "risk_level": "中",
+      "overview": "代谢风险评估为中度。空腹血糖轻度升高，需监测血糖，术中目标血糖7.8-10.0mmol/L。",
+      "findings": [
+        {
+          "rule_id": "RULE-METABOLISM-002",
+          "risk_level": "中",
+          "evidence": {
+            "fasting_glucose": 6.18
+          },
+          "advice": "空腹血糖轻度升高，需监测血糖，术中目标血糖7.8-10.0mmol/L",
+          "basis_ids": [
+            "RULE-METABOLISM-002",
+            "KB-METABOLISM-001"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "肝肾功能",
+      "risk_level": "低",
+      "overview": "肝肾功能评估为低。ALT和肌酐正常，药物代谢与排泄风险较低。",
+      "findings": [
+        {
+          "rule_id": "RULE-LIVER-005",
+          "risk_level": "低",
+          "evidence": {
+            "alt": 32.0,
+            "creatinine": 67.0
+          },
+          "advice": "肝肾功能正常，药物代谢和排泄风险较低",
+          "basis_ids": [
+            "RULE-LIVER-005",
+            "KB-LIVER-001",
+            "KB-LIVER-002"
+          ]
+        }
+      ]
+    },
+    {
+      "dimension": "术后恢复",
+      "risk_level": "中",
+      "overview": "术后恢复风险评估为中度。ASA II级，需加强术后监测，注意并发症预防。",
+      "findings": [
+        {
+          "rule_id": "RULE-RECOVERY-002",
+          "risk_level": "中",
+          "evidence": {
+            "asa": "II"
+          },
+          "advice": "ASA分级II级，术后需加强监测，注意并发症预防",
+          "basis_ids": [
+            "RULE-RECOVERY-002",
+            "KB-RECOVERY-001"
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_information": [],
+  "knowledge_sources": [
+    {
+      "id": "KB-AIRWAY-001",
+      "title": "Mallampati分级与困难气道",
+      "source": "困难气道管理指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-CIRCULATION-003",
+      "title": "心电图异常评估",
+      "source": "围术期心电图评估指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-RESPIRATION-001",
+      "title": "呼吸功能评估",
+      "source": "围术期呼吸管理指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-COAGULATION-001",
+      "title": "血小板减少风险评估",
+      "source": "围术期凝血管理指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-COAGULATION-002",
+      "title": "INR异常评估",
+      "source": "抗凝药物围术期管理指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-METABOLISM-001",
+      "title": "糖尿病围术期管理",
+      "source": "围术期糖尿病管理指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-METABOLISM-002",
+      "title": "电解质紊乱评估",
+      "source": "围术期电解质管理指南",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-LIVER-001",
+      "title": "肝功能异常评估",
+      "source": "肝功能不全患者围术期管理",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-LIVER-002",
+      "title": "肾功能不全评估",
+      "source": "肾功能不全患者围术期管理",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-RECOVERY-001",
+      "title": "ASA分级与术后恢复",
+      "source": "ASA分级与预后评估",
+      "version": "1.0"
+    },
+    {
+      "id": "KB-RECOVERY-002",
+      "title": "手术类型与术后恢复",
+      "source": "术后恢复评估指南",
+      "version": "1.0"
+    }
+  ],
+  "disclaimer": "本画像仅用于围术期信息汇总和风险提示，不能替代麻醉医师及临床团队的诊断与决策。",
+  "trace": {
+    "mode": "llm_augmented",
+    "llm_error": null,
+    "matched_rule_ids": [
+      "RULE-AIRWAY-002",
+      "RULE-CIRCULATION-004",
+      "RULE-CIRCULATION-005",
+      "RULE-RESPIRATION-004",
+      "RULE-COAGULATION-005",
+      "RULE-METABOLISM-002",
+      "RULE-METABOLISM-004",
+      "RULE-LIVER-005",
+      "RULE-RECOVERY-002",
+      "RULE-RECOVERY-004"
+    ],
+    "generated_at": "2026-07-29T23:31:15.697689+00:00"
+  }
+}

@@ -1,0 +1,39 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    redirect: '/upload'
+  },
+  {
+    path: '/upload',
+    name: 'Upload',
+    component: () => import('@/views/UploadView.vue'),
+    meta: {
+      title: '文件上传 - 患者围术期风险分析系统'
+    }
+  },
+  {
+    path: '/result',
+    name: 'Result',
+    component: () => import('@/views/ResultView.vue'),
+    meta: {
+      title: '分析结果 - 患者围术期风险分析系统'
+    }
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+router.beforeEach((to, _from, next) => {
+  if (to.meta.title) {
+    document.title = to.meta.title as string
+  }
+  next()
+})
+
+export default router

@@ -1,0 +1,61 @@
+import { api_service } from './api'
+import type { RiskPortrait, AnalysisStartResponse } from '@/types'
+
+export class AnalysisService {
+  private static readonly POLL_INTERVAL = 2000
+  private static readonly POLL_TIMEOUT = 5 * 60 * 1000
+  
+  static async startAnalysisTask(file_ids: string[]): Promise<AnalysisStartResponse> {
+    return api_service.post<AnalysisStartResponse>('/analysis/start', { file_ids })
+  }
+  
+  static async getAnalysisResult(task_id: string): Promise<RiskPortrait> {
+    return api_service.get<RiskPortrait>(`/analysis/result/${task_id}`)
+  }
+  
+  static async getTaskStatus(task_id: string): Promise<{ status: string }> {
+    return api_service.get<{ status: string }>(`/analysis/status/${task_id}`)
+  }
+  
+  static async pollAnalysisResult(
+    task_id: string,
+    on_status_change?: (status: string) => void,
+    on_complete?: (result: RiskPortrait) => void,
+    on_error?: (error: Error) => void
+  ): Promise<RiskPortrait> {
+    const start_time = Date.now()
+    
+    return new Promise((resolve, reject) => {
+      const poll = async () => {
+        try {
+          if (Date.now() - start_time > this.POLL_TIMEOUT) {
+            const error = new Error('分析任务超时，请稍后重试')
+            on_error?.(error)
+            reject(error)
+            return
+          }
+          
+          const { status } = await this.getTaskStatus(task_id)
+          on_status_change?.(status)
+          
+          if (status === 'completed') {
+            const result = await this.getAnalysisResult(task_id)
+            on_complete?.(result)
+            resolve(result)
+          } else if (status === 'failed') {
+            const error = new Error('分析任务失败')
+            on_error?.(error)
+            reject(error)
+          } else {
+            setTimeout(poll, this.POLL_INTERVAL)
+          }
+        } catch (error) {
+          on_error?.(error as Error)
+          reject(error)
+        }
+      }
+      
+      poll()
+    })
+  }
+}

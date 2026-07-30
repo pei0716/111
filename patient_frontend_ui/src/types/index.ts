@@ -1,0 +1,144 @@
+export enum FileType {
+  LABORATORY_REPORT = '检验单',
+  IMAGING_REPORT = '影像报告',
+  ECG_REPORT = '心电图报告',
+  ADMISSION_RECORD = '入院记录',
+  SURGERY_APPLICATION = '手术申请单',
+  PREVIOUS_ANESTHESIA = '既往麻醉记录'
+}
+
+export const FILE_TYPE_MAPPING: Record<FileType, string> = {
+  [FileType.LABORATORY_REPORT]: '01_检验单.pdf',
+  [FileType.IMAGING_REPORT]: '02_影像报告.pdf',
+  [FileType.ECG_REPORT]: '03_心电图报告.pdf',
+  [FileType.ADMISSION_RECORD]: '04_入院记录.pdf',
+  [FileType.SURGERY_APPLICATION]: '05_手术申请单.pdf',
+  [FileType.PREVIOUS_ANESTHESIA]: '06_既往麻醉记录.pdf'
+}
+
+export const FILE_TYPE_INDEX: Record<FileType, string> = {
+  [FileType.LABORATORY_REPORT]: '01',
+  [FileType.IMAGING_REPORT]: '02',
+  [FileType.ECG_REPORT]: '03',
+  [FileType.ADMISSION_RECORD]: '04',
+  [FileType.SURGERY_APPLICATION]: '05',
+  [FileType.PREVIOUS_ANESTHESIA]: '06'
+}
+
+export enum UploadStatus {
+  IDLE = 'idle',
+  UPLOADING = 'uploading',
+  SUCCESS = 'success',
+  ERROR = 'error'
+}
+
+export interface UploadState {
+  file_type: FileType
+  file_name: string
+  file_size: number
+  upload_progress: number
+  upload_status: UploadStatus
+  error_message?: string
+  upload_time?: string
+  file_id?: string
+}
+
+export enum AnalysisStatus {
+  IDLE = 'idle',
+  PROCESSING = 'processing',
+  COMPLETED = 'completed',
+  FAILED = 'failed'
+}
+
+export interface AnalysisState {
+  task_id: string
+  status: AnalysisStatus
+  risk_portrait?: RiskPortrait
+  error_message?: string
+  created_at?: string
+  completed_at?: string
+}
+
+export enum RiskLevel {
+  LOW = '低',
+  MEDIUM = '中',
+  HIGH = '高',
+  INSUFFICIENT = '信息不足'
+}
+
+export interface PatientOverview {
+  age: number
+  sex: string
+  weight_kg: number
+  height_cm: number
+  bmi: number
+  asa_class: string
+  surgery_name: string
+  underlying_diseases?: string[]
+  allergy_history?: string[]
+  medication_history?: string[]
+}
+
+export interface DataCompleteness {
+  assessed_dimensions: number
+  total_dimensions: number
+  status: string
+}
+
+export interface RiskFinding {
+  rule_id: string
+  risk_level: RiskLevel
+  evidence: string
+  advice: string
+  basis_ids: string[]
+}
+
+export interface RiskDimension {
+  dimension: string
+  risk_level: RiskLevel
+  overview: string
+  findings: RiskFinding[]
+}
+
+export interface KnowledgeSource {
+  id: string
+  title: string
+  source: string
+  version: string
+}
+
+export interface TraceInfo {
+  mode: string
+  llm_error?: string
+  matched_rule_ids: string[]
+  generated_at: string
+}
+
+export interface RiskPortrait {
+  schema_version: string
+  patient_overview: PatientOverview
+  overall_risk_level: RiskLevel
+  data_completeness: DataCompleteness
+  summary: string
+  risk_dimensions: RiskDimension[]
+  knowledge_sources: KnowledgeSource[]
+  disclaimer: string
+  trace: TraceInfo
+}
+
+export interface ApiResponse<T> {
+  code: number
+  message: string
+  data: T
+}
+
+export interface UploadResponse {
+  file_id: string
+  file_name: string
+  file_path: string
+}
+
+export interface AnalysisStartResponse {
+  task_id: string
+  status: string
+}

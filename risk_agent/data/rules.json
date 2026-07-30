@@ -1,0 +1,278 @@
+{
+  "_comment": "医疗风险评估规则库 - 覆盖七个维度，每个维度至少3条规则",
+  "dimensions": [
+    {
+      "dimension": "气道",
+      "rules": [
+        {
+          "id": "RULE-AIRWAY-001",
+          "condition": "mallampati == 'III级' or mallampati == 'IV级'",
+          "risk_level": "高",
+          "advice": "困难气道风险高，需准备可视喉镜、纤支镜等困难气道工具，制定困难气道预案",
+          "knowledge_ids": ["KB-AIRWAY-001"]
+        },
+        {
+          "id": "RULE-AIRWAY-002",
+          "condition": "mallampati == 'II级'",
+          "risk_level": "中",
+          "advice": "气道条件较好，但需评估其他气道指标，准备常规气道管理工具",
+          "knowledge_ids": ["KB-AIRWAY-001"]
+        },
+        {
+          "id": "RULE-AIRWAY-003",
+          "condition": "mallampati == 'I级'",
+          "risk_level": "低",
+          "advice": "气道条件良好，常规气道管理即可",
+          "knowledge_ids": ["KB-AIRWAY-001"]
+        },
+        {
+          "id": "RULE-AIRWAY-004",
+          "condition": "mouth_opening_cm contains '<3指' or mouth_opening_cm contains '<4cm'",
+          "risk_level": "高",
+          "advice": "张口受限，困难插管风险高，需评估颞下颌关节，准备可视喉镜或纤支镜",
+          "knowledge_ids": ["KB-AIRWAY-002"]
+        },
+        {
+          "id": "RULE-AIRWAY-005",
+          "condition": "neck_mobility contains '受限' or neck_mobility contains '异常'",
+          "risk_level": "中",
+          "advice": "颈部活动受限，影响喉镜操作，需评估颈椎活动度，必要时使用清醒插管",
+          "knowledge_ids": ["KB-AIRWAY-003"]
+        }
+      ]
+    },
+    {
+      "dimension": "循环",
+      "rules": [
+        {
+          "id": "RULE-CIRCULATION-001",
+          "condition": "systolic_bp >= 160 or diastolic_bp >= 100",
+          "risk_level": "高",
+          "advice": "血压控制不佳，围术期血压波动风险高，需术前优化血压控制，术晨继续服用降压药",
+          "knowledge_ids": ["KB-CIRCULATION-001"]
+        },
+        {
+          "id": "RULE-CIRCULATION-002",
+          "condition": "systolic_bp >= 140 and systolic_bp < 160",
+          "risk_level": "中",
+          "advice": "血压轻度升高，需术中加强血压监测，避免血压剧烈波动",
+          "knowledge_ids": ["KB-CIRCULATION-001"]
+        },
+        {
+          "id": "RULE-CIRCULATION-003",
+          "condition": "underlying_diseases contains '冠心病'",
+          "risk_level": "高",
+          "advice": "冠心病病史，围术期心肌缺血风险增加，需术前评估心功能，术中密切监测心电图",
+          "knowledge_ids": ["KB-CIRCULATION-002"]
+        },
+        {
+          "id": "RULE-CIRCULATION-004",
+          "condition": "ecg_abnormal contains 'ST-T' or ecg_abnormal contains '心律失常'",
+          "risk_level": "高",
+          "advice": "心电图异常，需心内科会诊评估，术中加强心电监测",
+          "knowledge_ids": ["KB-CIRCULATION-003"]
+        },
+        {
+          "id": "RULE-CIRCULATION-005",
+          "condition": "ecg_abnormal contains '未见明显异常' or ecg_abnormal contains '正常'",
+          "risk_level": "低",
+          "advice": "心电图未见明显异常，循环系统风险较低",
+          "knowledge_ids": ["KB-CIRCULATION-003"]
+        }
+      ]
+    },
+    {
+      "dimension": "呼吸",
+      "rules": [
+        {
+          "id": "RULE-RESPIRATION-001",
+          "condition": "spo2 < 95",
+          "risk_level": "高",
+          "advice": "SpO2降低，呼吸功能受损，需术前评估肺功能，术后加强呼吸支持",
+          "knowledge_ids": ["KB-RESPIRATION-001"]
+        },
+        {
+          "id": "RULE-RESPIRATION-002",
+          "condition": "underlying_diseases contains 'COPD' or underlying_diseases contains '哮喘'",
+          "risk_level": "高",
+          "advice": "慢性呼吸系统疾病，围术期呼吸并发症风险增加，需术前优化呼吸治疗",
+          "knowledge_ids": ["KB-RESPIRATION-002"]
+        },
+        {
+          "id": "RULE-RESPIRATION-003",
+          "condition": "smoking_history == true",
+          "risk_level": "中",
+          "advice": "吸烟史，呼吸道分泌物增加，术后肺部并发症风险升高，需加强呼吸道管理",
+          "knowledge_ids": ["KB-RESPIRATION-003"]
+        },
+        {
+          "id": "RULE-RESPIRATION-004",
+          "condition": "rr >= 12 and rr <= 20",
+          "risk_level": "低",
+          "advice": "呼吸频率正常，呼吸系统风险较低",
+          "knowledge_ids": ["KB-RESPIRATION-001"]
+        }
+      ]
+    },
+    {
+      "dimension": "凝血",
+      "rules": [
+        {
+          "id": "RULE-COAGULATION-001",
+          "condition": "platelet < 50",
+          "risk_level": "高",
+          "advice": "血小板显著减少，出血风险高，需术前评估出血风险，必要时输注血小板",
+          "knowledge_ids": ["KB-COAGULATION-001"]
+        },
+        {
+          "id": "RULE-COAGULATION-002",
+          "condition": "platelet >= 50 and platelet < 100",
+          "risk_level": "中",
+          "advice": "血小板轻度减少，需评估出血风险，椎管内麻醉需谨慎",
+          "knowledge_ids": ["KB-COAGULATION-001"]
+        },
+        {
+          "id": "RULE-COAGULATION-003",
+          "condition": "inr > 1.5",
+          "risk_level": "高",
+          "advice": "INR升高，凝血功能异常，出血风险增加，需术前纠正凝血功能",
+          "knowledge_ids": ["KB-COAGULATION-002"]
+        },
+        {
+          "id": "RULE-COAGULATION-004",
+          "condition": "inr >= 1.2 and inr <= 1.5",
+          "risk_level": "中",
+          "advice": "INR轻度升高，需评估抗凝药物使用情况，必要时调整",
+          "knowledge_ids": ["KB-COAGULATION-002"]
+        },
+        {
+          "id": "RULE-COAGULATION-005",
+          "condition": "platelet >= 100 and inr <= 1.2",
+          "risk_level": "低",
+          "advice": "凝血功能正常，出血风险较低",
+          "knowledge_ids": ["KB-COAGULATION-001", "KB-COAGULATION-002"]
+        }
+      ]
+    },
+    {
+      "dimension": "代谢",
+      "rules": [
+        {
+          "id": "RULE-METABOLISM-001",
+          "condition": "fasting_glucose > 7.0",
+          "risk_level": "高",
+          "advice": "空腹血糖升高，需评估糖尿病或应激性高血糖，术前优化血糖控制，术中监测血糖",
+          "knowledge_ids": ["KB-METABOLISM-001"]
+        },
+        {
+          "id": "RULE-METABOLISM-002",
+          "condition": "fasting_glucose >= 6.1 and fasting_glucose <= 7.0",
+          "risk_level": "中",
+          "advice": "空腹血糖轻度升高，需监测血糖，术中目标血糖7.8-10.0mmol/L",
+          "knowledge_ids": ["KB-METABOLISM-001"]
+        },
+        {
+          "id": "RULE-METABOLISM-003",
+          "condition": "potassium < 3.5 or potassium > 5.5",
+          "risk_level": "高",
+          "advice": "血钾异常，心律失常风险增加，需术前纠正电解质紊乱",
+          "knowledge_ids": ["KB-METABOLISM-002"]
+        },
+        {
+          "id": "RULE-METABOLISM-004",
+          "condition": "potassium >= 3.5 and potassium <= 5.5",
+          "risk_level": "低",
+          "advice": "血钾正常，电解质紊乱风险较低",
+          "knowledge_ids": ["KB-METABOLISM-002"]
+        }
+      ]
+    },
+    {
+      "dimension": "肝肾功能",
+      "rules": [
+        {
+          "id": "RULE-LIVER-001",
+          "condition": "alt > 80 or ast > 80",
+          "risk_level": "高",
+          "advice": "肝功能显著异常，影响药物代谢和凝血功能，需调整麻醉用药，监测凝血",
+          "knowledge_ids": ["KB-LIVER-001"]
+        },
+        {
+          "id": "RULE-LIVER-002",
+          "condition": "alt > 40 and alt <= 80",
+          "risk_level": "中",
+          "advice": "肝功能轻度异常，需评估肝功能储备，调整经肝代谢药物",
+          "knowledge_ids": ["KB-LIVER-001"]
+        },
+        {
+          "id": "RULE-LIVER-003",
+          "condition": "creatinine > 110",
+          "risk_level": "高",
+          "advice": "肌酐升高，肾功能不全，需调整用药剂量，避免肾毒性药物",
+          "knowledge_ids": ["KB-LIVER-002"]
+        },
+        {
+          "id": "RULE-LIVER-004",
+          "condition": "creatinine > 73 and creatinine <= 110",
+          "risk_level": "中",
+          "advice": "肌酐轻度升高，需评估肾功能，调整经肾排泄药物",
+          "knowledge_ids": ["KB-LIVER-002"]
+        },
+        {
+          "id": "RULE-LIVER-005",
+          "condition": "alt <= 40 and creatinine <= 73",
+          "risk_level": "低",
+          "advice": "肝肾功能正常，药物代谢和排泄风险较低",
+          "knowledge_ids": ["KB-LIVER-001", "KB-LIVER-002"]
+        }
+      ]
+    },
+    {
+      "dimension": "术后恢复",
+      "rules": [
+        {
+          "id": "RULE-RECOVERY-001",
+          "condition": "asa == 'III' or asa == 'IV' or asa == 'V'",
+          "risk_level": "高",
+          "advice": "ASA分级III级及以上，术后并发症风险显著增加，需ICU监护",
+          "knowledge_ids": ["KB-RECOVERY-001"]
+        },
+        {
+          "id": "RULE-RECOVERY-002",
+          "condition": "asa == 'II'",
+          "risk_level": "中",
+          "advice": "ASA分级II级，术后需加强监测，注意并发症预防",
+          "knowledge_ids": ["KB-RECOVERY-001"]
+        },
+        {
+          "id": "RULE-RECOVERY-003",
+          "condition": "asa == 'I'",
+          "risk_level": "低",
+          "advice": "ASA分级I级，术后恢复快，并发症少",
+          "knowledge_ids": ["KB-RECOVERY-001"]
+        },
+        {
+          "id": "RULE-RECOVERY-004",
+          "condition": "surgery_name contains '腹腔镜'",
+          "risk_level": "低",
+          "advice": "腹腔镜手术，术后恢复较快，但仍需常规监测",
+          "knowledge_ids": ["KB-RECOVERY-002"]
+        },
+        {
+          "id": "RULE-RECOVERY-005",
+          "condition": "surgery_name contains '开腹' or surgery_name contains '开胸'",
+          "risk_level": "中",
+          "advice": "开腹或开胸手术，术后恢复较慢，需加强监测和支持",
+          "knowledge_ids": ["KB-RECOVERY-002"]
+        },
+        {
+          "id": "RULE-RECOVERY-006",
+          "condition": "anesthesia_history.had_anesthesia == true and anesthesia_history.complications == '无'",
+          "risk_level": "低",
+          "advice": "既往麻醉平稳，本次麻醉风险相对较低，但仍需重新评估",
+          "knowledge_ids": ["KB-RECOVERY-003"]
+        }
+      ]
+    }
+  ]
+}
