@@ -21,9 +21,7 @@ export class FileService {
     form_data.append('file_type', file_type)
     
     const response = await api_service.post<UploadResponse>('/files/upload', form_data, {
-      headers: {
-        'Content-Type': 'multipart/form-data'
-      },
+
       onUploadProgress: (progress_event) => {
         if (on_progress && progress_event.total) {
           const progress = Math.round((progress_event.loaded * 100) / progress_event.total)

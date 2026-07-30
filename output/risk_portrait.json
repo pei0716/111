@@ -6,52 +6,39 @@
     "sex": "女",
     "weight_kg": 61.0,
     "height_cm": 160.0,
-    "bmi": 23.8,
+    "bmi": 23.84,
     "bmi_source": "原始数据",
-    "asa_class": "II",
-    "surgery_name": "腹腔镜胆囊切除术（必要时按技术中情况调整）",
+    "asa_class": null,
+    "surgery_name": "腹腔镜胆囊切除术（必要时技术中情况调整）",
     "surgery_urgency": null,
-    "underlying_diseases": "原发性高血压",
-    "allergy_history": "否认明确药物、食物及乳胶过敏史",
-    "medication_history": "美托洛尔（5 mg每日1次，长期口服）",
+    "underlying_diseases": "原发性高血压（1级，低危）",
+    "allergy_history": "否认明确药物、食物及乳胶过敏史。",
+    "medication_history": "苯磺酸氨氯地平片5 mg 每日1次",
     "previous_anesthesia": {
       "had_anesthesia": false,
-      "complications": "未记录严重过敏、恶性高热、困难苏醒或术后谵妄",
+      "complications": "无严重并发症",
       "recovery": "平稳返回病房",
       "ponv": null
     }
   },
   "overall_risk_level": "高",
   "data_completeness": {
-    "assessed_dimensions": 7,
+    "assessed_dimensions": 6,
     "total_dimensions": 7,
-    "status": "完整"
+    "status": "不完整"
   },
-  "summary": "综合评估该患者围术期总体风险为高。主要关注循环系统风险（心电图异常，需心内科会诊），同时代谢（空腹血糖轻度升高）和术后恢复（ASA II级）存在中度风险。所有维度资料完整，无缺失信息，评估基于现有资料。",
+  "summary": "该患者总体围术期风险等级评估为“高”。主要关注维度是循环系统，因心电图异常需心内科会诊并加强术中监测。其他维度中，呼吸、凝血、肝肾功能、术后恢复风险较低，代谢风险中等，但气道维度因现有资料不足，无法形成确定性风险判断。评估尚存在信息缺失，如ASA分级，可能影响风险分级的全面性。",
   "risk_dimensions": [
     {
       "dimension": "气道",
-      "risk_level": "中",
-      "overview": "气道风险评估为中度。Mallampati II级，条件较好，但仍需综合评估其他气道指标，准备常规气道管理工具。",
-      "findings": [
-        {
-          "rule_id": "RULE-AIRWAY-002",
-          "risk_level": "中",
-          "evidence": {
-            "mallampati": "II级"
-          },
-          "advice": "气道条件较好，但需评估其他气道指标，准备常规气道管理工具",
-          "basis_ids": [
-            "RULE-AIRWAY-002",
-            "KB-AIRWAY-001"
-          ]
-        }
-      ]
+      "risk_level": "信息不足",
+      "overview": "现有资料不足，无法评估气道相关风险，未形成确定性判断。",
+      "findings": []
     },
     {
       "dimension": "循环",
       "risk_level": "高",
-      "overview": "循环风险评估为高。因心电图异常，建议心内科会诊评估，术中进行加强心电监测。",
+      "overview": "心电图存在异常，虽未见急性ST-T改变，仍需心内科会诊评估，术中应加强心电监测。",
       "findings": [
         {
           "rule_id": "RULE-CIRCULATION-004",
@@ -70,7 +57,7 @@
     {
       "dimension": "呼吸",
       "risk_level": "低",
-      "overview": "呼吸风险评估为低。呼吸频率正常，呼吸系统风险较低。",
+      "overview": "呼吸频率为18次/分，在正常范围内，呼吸系统相关风险较低。",
       "findings": [
         {
           "rule_id": "RULE-RESPIRATION-004",
@@ -89,7 +76,7 @@
     {
       "dimension": "凝血",
       "risk_level": "低",
-      "overview": "凝血风险评估为低。INR及血小板正常，出血风险较低。",
+      "overview": "INR 1.02，血小板计数226×10⁹/L，均在正常范围，出血风险较低。",
       "findings": [
         {
           "rule_id": "RULE-COAGULATION-005",
@@ -110,7 +97,7 @@
     {
       "dimension": "代谢",
       "risk_level": "中",
-      "overview": "代谢风险评估为中度。空腹血糖轻度升高，需监测血糖，术中目标血糖7.8-10.0mmol/L。",
+      "overview": "空腹血糖6.18 mmol/L，存在轻度升高，需监测血糖，术中目标血糖维持7.8-10.0 mmol/L。",
       "findings": [
         {
           "rule_id": "RULE-METABOLISM-002",
@@ -129,7 +116,7 @@
     {
       "dimension": "肝肾功能",
       "risk_level": "低",
-      "overview": "肝肾功能评估为低。ALT和肌酐正常，药物代谢与排泄风险较低。",
+      "overview": "ALT 32 U/L，肌酐67 μmol/L，肝肾功能未见异常，药物代谢及排泄相关风险较低。",
       "findings": [
         {
           "rule_id": "RULE-LIVER-005",
@@ -149,32 +136,28 @@
     },
     {
       "dimension": "术后恢复",
-      "risk_level": "中",
-      "overview": "术后恢复风险评估为中度。ASA II级，需加强术后监测，注意并发症预防。",
+      "risk_level": "低",
+      "overview": "拟行腹腔镜胆囊切除术，预计术后恢复较快，但仍需常规术后监测。",
       "findings": [
         {
-          "rule_id": "RULE-RECOVERY-002",
-          "risk_level": "中",
+          "rule_id": "RULE-RECOVERY-004",
+          "risk_level": "低",
           "evidence": {
-            "asa": "II"
+            "surgery_name": "腹腔镜胆囊切除术（必要时技术中情况调整）"
           },
-          "advice": "ASA分级II级，术后需加强监测，注意并发症预防",
+          "advice": "腹腔镜手术，术后恢复较快，但仍需常规监测",
           "basis_ids": [
-            "RULE-RECOVERY-002",
-            "KB-RECOVERY-001"
+            "RULE-RECOVERY-004",
+            "KB-RECOVERY-002"
           ]
         }
       ]
     }
   ],
-  "missing_information": [],
+  "missing_information": [
+    "ASA分级"
+  ],
   "knowledge_sources": [
-    {
-      "id": "KB-AIRWAY-001",
-      "title": "Mallampati分级与困难气道",
-      "source": "困难气道管理指南",
-      "version": "1.0"
-    },
     {
       "id": "KB-CIRCULATION-003",
       "title": "心电图异常评估",
@@ -224,12 +207,6 @@
       "version": "1.0"
     },
     {
-      "id": "KB-RECOVERY-001",
-      "title": "ASA分级与术后恢复",
-      "source": "ASA分级与预后评估",
-      "version": "1.0"
-    },
-    {
       "id": "KB-RECOVERY-002",
       "title": "手术类型与术后恢复",
       "source": "术后恢复评估指南",
@@ -241,7 +218,6 @@
     "mode": "llm_augmented",
     "llm_error": null,
     "matched_rule_ids": [
-      "RULE-AIRWAY-002",
       "RULE-CIRCULATION-004",
       "RULE-CIRCULATION-005",
       "RULE-RESPIRATION-004",
@@ -249,9 +225,8 @@
       "RULE-METABOLISM-002",
       "RULE-METABOLISM-004",
       "RULE-LIVER-005",
-      "RULE-RECOVERY-002",
       "RULE-RECOVERY-004"
     ],
-    "generated_at": "2026-07-29T23:31:15.697689+00:00"
+    "generated_at": "2026-07-30T20:29:48.372446+00:00"
   }
 }

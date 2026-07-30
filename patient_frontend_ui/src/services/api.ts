@@ -1,6 +1,5 @@
 import axios from 'axios'
 import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
-import type { ApiResponse } from '@/types'
 import { ElMessage } from 'element-plus'
 
 class ApiService {
@@ -9,10 +8,7 @@ class ApiService {
   constructor() {
     this.instance = axios.create({
       baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
-      timeout: 30000,
-      headers: {
-        'Content-Type': 'application/json'
-      }
+      timeout: 30000
     })
     
     this.setupInterceptors()
@@ -33,20 +29,13 @@ class ApiService {
     )
     
     this.instance.interceptors.response.use(
-      (response: AxiosResponse<ApiResponse<any>>) => {
-        const { data } = response
-        if (data.code === 0 || data.code === 200) {
-          return data.data
-        } else {
-          const error_message = this.getErrorMessage(data.code, data.message)
-          ElMessage.error(error_message)
-          return Promise.reject(new Error(error_message))
-        }
+      (response: AxiosResponse) => {
+        return response.data
       },
       (error: AxiosError) => {
         const error_message = this.handleError(error)
         ElMessage.error(error_message)
-        return Promise.reject(error)
+        return Promise.reject(new Error(error_message))
       }
     )
   }
@@ -63,13 +52,14 @@ class ApiService {
       504: '网关超时'
     }
     
-    return error_map[code] || message || '未知错误'
+    return message || error_map[code] || '未知错误'
   }
   
   private handleError(error: AxiosError): string {
     if (error.response) {
       const status = error.response.status
-      return this.getErrorMessage(status, error.message)
+      const data = error.response.data as { detail?: string; message?: string } | undefined
+      return this.getErrorMessage(status, data?.detail || data?.message || '')
     } else if (error.request) {
       return '网络连接失败，请检查网络设置'
     } else {

@@ -142,3 +142,11 @@ export interface AnalysisStartResponse {
   task_id: string
   status: string
 }
+
+export interface AnalysisResultResponse {
+  task_id: string
+  status: string
+  risk_portrait?: RiskPortrait
+  error_message?: string
+  completed_at?: string
+}

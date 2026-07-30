@@ -1,5 +1,5 @@
 import { api_service } from './api'
-import type { RiskPortrait, AnalysisStartResponse } from '@/types'
+import type { RiskPortrait, AnalysisStartResponse, AnalysisResultResponse } from '@/types'
 
 export class AnalysisService {
   private static readonly POLL_INTERVAL = 2000
@@ -9,8 +9,8 @@ export class AnalysisService {
     return api_service.post<AnalysisStartResponse>('/analysis/start', { file_ids })
   }
   
-  static async getAnalysisResult(task_id: string): Promise<RiskPortrait> {
-    return api_service.get<RiskPortrait>(`/analysis/result/${task_id}`)
+  static async getAnalysisResult(task_id: string): Promise<AnalysisResultResponse> {
+    return api_service.get<AnalysisResultResponse>(`/analysis/result/${task_id}`)
   }
   
   static async getTaskStatus(task_id: string): Promise<{ status: string }> {
@@ -39,11 +39,15 @@ export class AnalysisService {
           on_status_change?.(status)
           
           if (status === 'completed') {
-            const result = await this.getAnalysisResult(task_id)
-            on_complete?.(result)
-            resolve(result)
+            const response = await this.getAnalysisResult(task_id)
+            if (!response.risk_portrait) {
+              throw new Error('分析已完成，但未返回风险评估结果')
+            }
+            on_complete?.(response.risk_portrait)
+            resolve(response.risk_portrait)
           } else if (status === 'failed') {
-            const error = new Error('分析任务失败')
+            const response = await this.getAnalysisResult(task_id)
+            const error = new Error(response.error_message || '分析任务失败')
             on_error?.(error)
             reject(error)
           } else {

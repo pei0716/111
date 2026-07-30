@@ -1,6 +1,12 @@
 """
 利用智谱AI的多模态能力，解析术前评估相关的PDF文件，提取结构化信息。
 """
+import sys
+import io
+
+# 强制使用UTF-8
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 
 import base64
@@ -93,10 +99,10 @@ def safe_json_parse(result_text: str, max_retries: int = 2) -> Dict[str, Any]:
     try:
         clean_text = fix_json_string(result_text)
         result = json.loads(clean_text)
-        print("✅ JSON解析成功（基础修复）")
+        print("JSON解析成功（基础修复）")
         return result
     except json.JSONDecodeError as e:
-        print(f"⚠️ 基础修复后仍失败: {e}")
+        print(f"基础修复后仍失败: {e}")
     
     # 策略2：更激进的修复 - 查找并修复所有未转义的值
     try:
@@ -115,14 +121,14 @@ def safe_json_parse(result_text: str, max_retries: int = 2) -> Dict[str, Any]:
             fixed = re.sub(r',\s*]', ']', fixed)
             
             result = json.loads(fixed)
-            print("✅ JSON解析成功（激进修复）")
+            print("JSON解析成功（激进修复）")
             return result
     except json.JSONDecodeError as e:
-        print(f"⚠️ 激进修复后仍失败: {e}")
+        print(f"激进修复后仍失败: {e}")
     
     # 策略3：使用正则逐个提取字段（最后的备选方案）
     try:
-        print("🔄 尝试使用字段提取策略...")
+        print("尝试使用字段提取策略...")
         # 如果还是失败，尝试用正则提取关键字段
         # 这个策略比较复杂，具体实现取决于你的数据结构
         pass
@@ -130,7 +136,7 @@ def safe_json_parse(result_text: str, max_retries: int = 2) -> Dict[str, Any]:
         pass
     
     # 所有策略都失败，返回错误信息
-    print(f"❌ 所有JSON解析策略都失败")
+    print(f"所有JSON解析策略都失败")
     return {"error": "JSON解析失败", "raw_response": result_text}
 
 # ============ 1. 初始化客户端 ============
@@ -231,7 +237,7 @@ def build_user_content(pdf_paths: List[str], template: Dict) -> List[Dict]:
     for pdf_path in pdf_paths:
         # 检查文件是否存在
         if not os.path.exists(pdf_path):
-            print(f"⚠️ 警告：文件不存在 - {pdf_path}")
+            print(f"警告：文件不存在 - {pdf_path}")
             continue
         
         try:
@@ -244,9 +250,9 @@ def build_user_content(pdf_paths: List[str], template: Dict) -> List[Dict]:
                     "url": pdf_base64
                 }
             })
-            print(f"📄 已添加文件：{os.path.basename(pdf_path)} ({len(pdf_base64) // 1024} KB)")
+            print(f"已添加文件：{os.path.basename(pdf_path)} ({len(pdf_base64) // 1024} KB)")
         except Exception as e:
-            print(f"❌ 读取PDF失败：{pdf_path}，错误：{e}")
+            print(f"读取PDF失败：{pdf_path}，错误：{e}")
             continue
     
     if not content:
@@ -287,7 +293,7 @@ def build_user_content(pdf_paths: List[str], template: Dict) -> List[Dict]:
 # ============ 4. 主提取函数 ============
 def extract_preoperative_assessment(
     pdf_files: List[str],
-    model: str = "glm-4.6v-flash",
+    model: str = "glm-4.6v-flashx",
     enable_thinking: bool = False
 ) -> Dict[str, Any]:
     """
@@ -295,7 +301,7 @@ def extract_preoperative_assessment(
     
     Args:
         pdf_files: PDF文件路径列表（支持相对路径或绝对路径）
-        model: 模型名称，默认glm-4.6v-flash
+        model: 模型名称，默认glm-4.6v-flashx
         enable_thinking: 是否启用深度思考模式
     
     Returns:
@@ -314,7 +320,7 @@ def extract_preoperative_assessment(
     ]
     
     # 调用API
-    print(f"🚀 正在调用 {model} 处理 {len(pdf_files)} 个PDF...")
+    print(f"正在调用 {model} 处理 {len(pdf_files)} 个PDF...")
     
     response = client.chat.completions.create(
         model=model,
@@ -327,21 +333,21 @@ def extract_preoperative_assessment(
     # 获取响应内容
     result_text = response.choices[0].message.content
     
-    print(f"✅ API调用成功，返回长度：{len(result_text)} 字符")
+    print(f"API调用成功，返回长度：{len(result_text)} 字符")
     
     # 使用安全解析函数
     result = safe_json_parse(result_text)
     
     # 如果解析成功，验证数据结构
     if "error" not in result:
-        print("✅ 最终JSON解析成功！")
+        print("最终JSON解析成功！")
     else:
-        print("❌ JSON解析最终失败，已保存原始响应")
+        print("JSON解析最终失败，已保存原始响应")
         # 保存原始响应以便调试
         debug_path = "./output/debug_raw_response.txt"
         with open(debug_path, "w", encoding="utf-8") as f:
             f.write(result_text)
-        print(f"📝 原始响应已保存至：{debug_path}")
+        print(f"原始响应已保存至：{debug_path}")
     
     return result
 
@@ -358,14 +364,14 @@ def main():
                 pdf_files.append(os.path.join(assets_dir, file))
         pdf_files.sort()  # 按文件名排序
     else:
-        print(f"❌ 文件夹不存在：{assets_dir}")
+        print(f"文件夹不存在：{assets_dir}")
         return
     
     if not pdf_files:
-        print(f"❌ 在 {assets_dir} 中未找到PDF文件")
+        print(f"在 {assets_dir} 中未找到PDF文件")
         return
     
-    print(f"📂 找到 {len(pdf_files)} 个PDF文件：")
+    print(f"找到 {len(pdf_files)} 个PDF文件：")
     for f in pdf_files:
         print(f"   - {os.path.basename(f)}")
     
@@ -378,7 +384,7 @@ def main():
     
     # 3. 输出结果
     print("\n" + "="*60)
-    print("📋 术前评估结果")
+    print("术前评估结果")
     print("="*60)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     
@@ -388,7 +394,7 @@ def main():
     output_path = os.path.join(output_dir, "preoperative_assessment.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
-    print(f"\n✅ 结果已保存至：{output_path}")
+    print(f"\n结果已保存至：{output_path}")
 
 if __name__ == "__main__":
     main()
