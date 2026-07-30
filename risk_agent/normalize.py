@@ -39,6 +39,13 @@ def _text(value: Any) -> str | None:
     return str(value)
 
 
+def _text_list(value: Any) -> list[str]:
+    if value in (None, "", []):
+        return []
+    values = value if isinstance(value, list) else [value]
+    return [str(item).strip() for item in values if str(item).strip()]
+
+
 def _asa(value: Any) -> str | None:
     if value is None:
         return None
@@ -90,7 +97,10 @@ def normalize_assessment(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[
     physical = _text(_get(p, "体格检查"))
     bp_value = _get(p, "心血管系统.血压", "血压") or physical
     systolic, diastolic = _blood_pressure(bp_value)
-    history = _text(_get(p, "病史.合并症", "合并症", "既往史"))
+    disease_value = _get(p, "病史.合并症", "合并症", "既往史")
+    allergy_value = _get(p, "病史.过敏史", "过敏史")
+    medication_value = _get(p, "病史.当前用药", "病史.用药列表", "当前用药", "用药史", "既往史")
+    history = _text(disease_value)
     personal = _get(p, "病史.吸烟史", "吸烟史", "个人史")
     anesthesia = _get(p, "既往麻醉史") or {}
     if not isinstance(anesthesia, dict):
@@ -105,8 +115,8 @@ def normalize_assessment(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[
         "surgery_name": _text(_get(p, "手术信息.手术名称", "手术名称", "手术诊断")),
         "surgery_urgency": _text(_get(p, "手术信息.手术紧急程度", "手术方式")),
         "underlying_diseases": history,
-        "allergy_history": _text(_get(p, "病史.过敏史", "过敏史")),
-        "medication_history": _text(_get(p, "病史.当前用药", "病史.用药列表", "当前用药", "用药史", "既往史")),
+        "allergy_history": _text(allergy_value),
+        "medication_history": _text(medication_value),
         "mallampati": _mallampati(_get(p, "气道评估.Mallampati分级", "Mallampati分级")),
         "mouth_opening_cm": _text(_get(p, "气道评估.张口度", "张口度")),
         "neck_mobility": _text(_get(p, "气道评估.颈部活动度", "颈部活动度")),
@@ -135,8 +145,8 @@ def normalize_assessment(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[
         "weight_kg": weight, "height_cm": height, "bmi": bmi,
         "bmi_source": bmi_source if bmi is not None else None, "asa_class": normalized["asa"],
         "surgery_name": normalized["surgery_name"], "surgery_urgency": normalized["surgery_urgency"],
-        "underlying_diseases": history, "allergy_history": normalized["allergy_history"],
-        "medication_history": normalized["medication_history"], "previous_anesthesia": normalized["anesthesia_history"],
+        "underlying_diseases": _text_list(disease_value), "allergy_history": _text_list(allergy_value),
+        "medication_history": _text_list(medication_value), "previous_anesthesia": normalized["anesthesia_history"],
     }
     required = {
         "age": "年龄", "weight": "体重", "bmi": "BMI或身高体重", "asa": "ASA分级",

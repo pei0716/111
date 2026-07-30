@@ -42,11 +42,11 @@
         <span class="value">{{ patient_overview.surgery_name }}</span>
       </div>
       
-      <div v-if="patient_overview.underlying_diseases?.length" class="info-row">
+      <div v-if="underlying_disease_tags.length" class="info-row">
         <span class="label">合并症：</span>
         <div class="tags">
           <el-tag 
-            v-for="disease in patient_overview.underlying_diseases" 
+            v-for="disease in underlying_disease_tags"
             :key="disease"
             size="small"
             type="info"
@@ -56,11 +56,11 @@
         </div>
       </div>
       
-      <div v-if="patient_overview.allergy_history?.length" class="info-row">
+      <div v-if="allergy_history_tags.length" class="info-row">
         <span class="label">过敏史：</span>
         <div class="tags">
           <el-tag 
-            v-for="allergy in patient_overview.allergy_history" 
+            v-for="allergy in allergy_history_tags"
             :key="allergy"
             size="small"
             type="warning"
@@ -70,11 +70,11 @@
         </div>
       </div>
       
-      <div v-if="patient_overview.medication_history?.length" class="info-row">
+      <div v-if="medication_history_tags.length" class="info-row">
         <span class="label">用药史：</span>
         <div class="tags">
           <el-tag 
-            v-for="medication in patient_overview.medication_history" 
+            v-for="medication in medication_history_tags"
             :key="medication"
             size="small"
           >
@@ -87,11 +87,23 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { PatientOverview } from '@/types'
 
-defineProps<{
+const props = defineProps<{
   patient_overview: PatientOverview
 }>()
+
+const toTagList = (value?: string[] | string | null): string[] => {
+  if (Array.isArray(value)) {
+    return value.filter((item) => typeof item === 'string' && item.trim().length > 0)
+  }
+  return typeof value === 'string' && value.trim() ? [value.trim()] : []
+}
+
+const underlying_disease_tags = computed(() => toTagList(props.patient_overview.underlying_diseases))
+const allergy_history_tags = computed(() => toTagList(props.patient_overview.allergy_history))
+const medication_history_tags = computed(() => toTagList(props.patient_overview.medication_history))
 
 const getAsaTagType = (asa_class: string): 'success' | 'warning' | 'danger' | 'info' => {
   if (asa_class.includes('I') || asa_class.includes('1')) {

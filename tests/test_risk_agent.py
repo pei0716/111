@@ -80,6 +80,9 @@ class PerioperativeRiskAgentTests(unittest.TestCase):
 
         self.assertEqual(result["patient_overview"]["bmi"], 36.7)
         self.assertEqual(result["patient_overview"]["bmi_source"], "由身高体重计算")
+        self.assertEqual(result["patient_overview"]["underlying_diseases"], ["冠心病", "COPD"])
+        self.assertEqual(result["patient_overview"]["allergy_history"], ["青霉素过敏"])
+        self.assertEqual(result["patient_overview"]["medication_history"], ["阿司匹林"])
         self.assertEqual(result["overall_risk_level"], "高")
         self.assertEqual(result["data_completeness"]["assessed_dimensions"], 7)
         self.assertTrue(all(card["risk_level"] == "高" for card in result["risk_dimensions"]))
