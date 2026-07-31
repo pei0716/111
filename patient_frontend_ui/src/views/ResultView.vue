@@ -2,7 +2,17 @@
   <div class="result-view">
     <div v-if="!risk_portrait" class="empty-state">
       <el-empty description="暂无分析结果">
-        <el-button type="primary" @click="goToUpload">上传文件</el-button>
+        <input
+          ref="risk_json_input"
+          class="json-file-input"
+          type="file"
+          accept=".json,application/json"
+          @change="handleRiskJsonSelected"
+        />
+        <el-button type="primary" :loading="is_importing" @click="openRiskJsonPicker">
+          <el-icon><Upload /></el-icon>
+          上传文件
+        </el-button>
       </el-empty>
     </div>
     
@@ -66,18 +76,48 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Back, DocumentChecked, WarningFilled } from '@element-plus/icons-vue'
+import { ElMessage } from 'element-plus'
+import { Back, DocumentChecked, Upload, WarningFilled } from '@element-plus/icons-vue'
 import PatientOverviewCard from '@/components/PatientOverviewCard.vue'
 import OverallRiskCard from '@/components/OverallRiskCard.vue'
 import DimensionCard from '@/components/DimensionCard.vue'
 import { useAnalysisStore } from '@/stores/analysis'
+import { isRiskPortrait, readLocalJson } from '@/utils/resultJson'
 
 const router = useRouter()
 const analysis_store = useAnalysisStore()
 
 const risk_portrait = computed(() => analysis_store.risk_portrait)
+const risk_json_input = ref<HTMLInputElement>()
+const is_importing = ref(false)
+
+const openRiskJsonPicker = () => {
+  risk_json_input.value?.click()
+}
+
+const handleRiskJsonSelected = async (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+
+  try {
+    is_importing.value = true
+    const payload = await readLocalJson(file)
+    if (!isRiskPortrait(payload)) {
+      throw new Error('文件不是有效的 risk_portrait.json')
+    }
+    analysis_store.setTaskId('')
+    analysis_store.setAnalysisResult(payload)
+    ElMessage.success('风险画像已载入')
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '风险画像载入失败')
+  } finally {
+    is_importing.value = false
+  }
+}
 
 const goToUpload = () => {
   router.push('/upload')
@@ -108,6 +148,10 @@ const goToUpload = () => {
   font-size: 24px;
   font-weight: 600;
   color: #303133;
+}
+
+.json-file-input {
+  display: none;
 }
 
 .result-actions {

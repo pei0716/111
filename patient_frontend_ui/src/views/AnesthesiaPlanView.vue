@@ -1,7 +1,17 @@
 <template>
   <div class="plan-view">
     <el-empty v-if="!anesthesia_plan" description="暂无麻醉方案辅助推荐">
-      <el-button type="primary" @click="router.push('/upload')">上传并分析</el-button>
+      <input
+        ref="plan_json_input"
+        class="json-file-input"
+        type="file"
+        accept=".json,application/json"
+        @change="handlePlanJsonSelected"
+      />
+      <el-button type="primary" :loading="is_importing" @click="openPlanJsonPicker">
+        <el-icon><Upload /></el-icon>
+        上传文件
+      </el-button>
     </el-empty>
 
     <template v-else>
@@ -172,15 +182,45 @@ import {
   MoonNight,
   Operation,
   Tickets,
+  Upload,
   View
 } from '@element-plus/icons-vue'
 import { AnalysisService } from '@/services/analysis'
 import { useAnalysisStore } from '@/stores/analysis'
 import type { RecommendationPriority, ReviewDecision } from '@/types'
+import { isAnesthesiaPlanRecommendation, readLocalJson } from '@/utils/resultJson'
 
 const router = useRouter()
 const analysis_store = useAnalysisStore()
 const anesthesia_plan = computed(() => analysis_store.anesthesia_plan)
+const plan_json_input = ref<HTMLInputElement>()
+const is_importing = ref(false)
+
+const openPlanJsonPicker = () => {
+  plan_json_input.value?.click()
+}
+
+const handlePlanJsonSelected = async (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+
+  try {
+    is_importing.value = true
+    const payload = await readLocalJson(file)
+    if (!isAnesthesiaPlanRecommendation(payload)) {
+      throw new Error('文件不是有效的 anesthesia_plan_recommendation.json')
+    }
+    analysis_store.setTaskId('')
+    analysis_store.setAnesthesiaPlan(payload)
+    ElMessage.success('麻醉方案已载入')
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '麻醉方案载入失败')
+  } finally {
+    is_importing.value = false
+  }
+}
 
 const section_definitions = [
   { key: 'anesthesia_method', label: '麻醉方式', icon: Operation },
@@ -247,7 +287,20 @@ const submitReview = async () => {
     return
   }
   if (!analysis_store.task_id) {
-    ElMessage.error('当前分析任务不存在，请重新分析')
+    if (!anesthesia_plan.value) return
+    analysis_store.setAnesthesiaPlan({
+      ...anesthesia_plan.value,
+      review: {
+        status: review_form.decision === 'approved' ? 'approved' : 'revision_required',
+        decision: review_form.decision,
+        reviewer_name: review_form.reviewer_name.trim(),
+        reviewer_id: review_form.reviewer_id.trim() || null,
+        comments: review_form.comments.trim() || null,
+        reviewed_at: new Date().toISOString()
+      }
+    })
+    review_dialog_visible.value = false
+    ElMessage.success('本地审核状态已更新')
     return
   }
 
@@ -274,6 +327,10 @@ const submitReview = async () => {
 .plan-view {
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.json-file-input {
+  display: none;
 }
 
 .plan-header,

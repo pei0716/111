@@ -31,6 +31,7 @@ export const useAnalysisStore = defineStore('analysis', {
     
     setAnalysisResult(risk_portrait: RiskPortrait) {
       this.risk_portrait = risk_portrait
+      this.anesthesia_plan = undefined
       this.status = AnalysisStatus.COMPLETED
       this.completed_at = new Date().toISOString()
     },
