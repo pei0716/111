@@ -152,6 +152,112 @@ class ModuleThreeService:
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(anesthesia_plan, f, ensure_ascii=False, indent=2)
 
+
+class ModuleFourService:
+    @staticmethod
+    async def analyze_plan_risks(risk_portrait: Dict, anesthesia_plan: Dict) -> Dict:
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        project_root = os.path.dirname(backend_dir)
+        agent_script = os.path.join(project_root, 'anesthesia_plan_risk_agent', 'run_agent.py')
+
+        if not os.path.exists(agent_script):
+            raise FileNotFoundError(f"模块四脚本不存在: {agent_script}")
+
+        try:
+            inputs = {
+                'risk_portrait.json': risk_portrait,
+                'anesthesia_plan_recommendation.json': anesthesia_plan,
+            }
+            output_dir = os.path.join(project_root, 'output')
+            os.makedirs(output_dir, exist_ok=True)
+            for file_name, payload in inputs.items():
+                with open(os.path.join(output_dir, file_name), 'w', encoding='utf-8') as f:
+                    json.dump(payload, f, ensure_ascii=False, indent=2)
+
+            result = await _run_script(
+                [sys.executable, agent_script],
+                settings.module4_timeout,
+                project_root
+            )
+            if result.returncode != 0:
+                raise _process_error("模块四", result)
+
+            output_file = os.path.join(output_dir, 'anesthesia_plan_risk_analysis.json')
+            if not os.path.exists(output_file):
+                raise FileNotFoundError(f"模块四输出文件不存在: {output_file}")
+            with open(output_file, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except subprocess.TimeoutExpired:
+            raise Exception("模块四执行超时")
+        except json.JSONDecodeError as e:
+            raise Exception(f"模块四输出JSON解析失败: {str(e)}")
+
+    @staticmethod
+    def save_analysis(plan_risk_analysis: Dict) -> None:
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        project_root = os.path.dirname(backend_dir)
+        output_file = os.path.join(project_root, 'output', 'anesthesia_plan_risk_analysis.json')
+        with open(output_file, 'w', encoding='utf-8') as f:
+            json.dump(plan_risk_analysis, f, ensure_ascii=False, indent=2)
+
+
+class ModuleFiveService:
+    @staticmethod
+    async def generate_conversation(
+        risk_portrait: Dict,
+        anesthesia_plan: Dict,
+        plan_risk_analysis: Dict,
+    ) -> Dict:
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        project_root = os.path.dirname(backend_dir)
+        agent_script = os.path.join(
+            project_root, 'anesthesia_conversation_agent', 'run_agent.py'
+        )
+        if not os.path.exists(agent_script):
+            raise FileNotFoundError(f"模块五脚本不存在: {agent_script}")
+
+        try:
+            output_dir = os.path.join(project_root, 'output')
+            os.makedirs(output_dir, exist_ok=True)
+            inputs = {
+                'risk_portrait.json': risk_portrait,
+                'anesthesia_plan_recommendation.json': anesthesia_plan,
+                'anesthesia_plan_risk_analysis.json': plan_risk_analysis,
+            }
+            for file_name, payload in inputs.items():
+                with open(os.path.join(output_dir, file_name), 'w', encoding='utf-8') as f:
+                    json.dump(payload, f, ensure_ascii=False, indent=2)
+
+            result = await _run_script(
+                [sys.executable, agent_script],
+                settings.module5_timeout,
+                project_root,
+            )
+            if result.returncode != 0:
+                raise _process_error("模块五", result)
+
+            output_file = os.path.join(output_dir, 'anesthesia_consent_conversation.json')
+            if not os.path.exists(output_file):
+                raise FileNotFoundError(f"模块五输出文件不存在: {output_file}")
+            with open(output_file, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except subprocess.TimeoutExpired:
+            raise Exception("模块五执行超时")
+        except json.JSONDecodeError as e:
+            raise Exception(f"模块五输出JSON解析失败: {str(e)}")
+
+    @staticmethod
+    def save_conversation(conversation: Dict) -> None:
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        project_root = os.path.dirname(backend_dir)
+        output_file = os.path.join(
+            project_root, 'output', 'anesthesia_consent_conversation.json'
+        )
+        with open(output_file, 'w', encoding='utf-8') as f:
+            json.dump(conversation, f, ensure_ascii=False, indent=2)
+
 module_one_service = ModuleOneService()
 module_two_service = ModuleTwoService()
 module_three_service = ModuleThreeService()
+module_four_service = ModuleFourService()
+module_five_service = ModuleFiveService()

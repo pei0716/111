@@ -55,6 +55,8 @@ export interface AnalysisState {
   status: AnalysisStatus
   risk_portrait?: RiskPortrait
   anesthesia_plan?: AnesthesiaPlanRecommendation
+  plan_risk_analysis?: PlanRiskAnalysis
+  consent_conversation?: ConsentConversation
   error_message?: string
   created_at?: string
   completed_at?: string
@@ -176,6 +178,120 @@ export interface AnesthesiaPlanRecommendation {
   }
 }
 
+export type IndicatorPriority = '高' | '中' | '低'
+export type IndicatorAbnormality = '异常' | '需关注' | '信息缺失' | '方案冲突'
+export type IndicatorConfirmationStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'adjustment_required'
+  | 'not_applicable'
+export type IndicatorConfirmationDecision = Exclude<IndicatorConfirmationStatus, 'pending'>
+
+export interface DoctorConfirmation {
+  status: IndicatorConfirmationStatus
+  decision?: IndicatorConfirmationDecision | null
+  reviewer_name?: string | null
+  reviewer_id?: string | null
+  comments?: string | null
+  confirmed_at?: string | null
+}
+
+export interface PlanRiskIndicator {
+  id: string
+  category: string
+  indicator: string
+  observed_value: string
+  abnormality: IndicatorAbnormality
+  anesthesia_risk: string
+  recommendation: string
+  priority: IndicatorPriority
+  source_refs: string[]
+  confirmation_question: string
+  doctor_confirmation: DoctorConfirmation
+}
+
+export interface PlanRiskAnalysis {
+  schema_version: string
+  module: string
+  positioning: '风险审核辅助'
+  summary: string
+  screening_basis: {
+    anesthesia_methods: string[]
+    patient_factors: string[]
+    surgery_factors: string[]
+  }
+  indicators: PlanRiskIndicator[]
+  statistics: {
+    total: number
+    high_priority: number
+    pending: number
+    confirmed: number
+    adjustment_required: number
+    not_applicable: number
+  }
+  disclaimer: string
+  trace: {
+    mode: string
+    source_risk_generated_at?: string | null
+    source_plan_generated_at?: string | null
+    generated_at: string
+  }
+}
+
+export type ConversationWorkflowStatus = 'draft' | 'confirmed' | 'archived'
+
+export interface ConversationItem {
+  id: string
+  topic: string
+  professional_version: string
+  plain_language_version: string
+  discussion_points: string[]
+  source_refs: string[]
+}
+
+export interface ConversationSection {
+  key: string
+  label: string
+  items: ConversationItem[]
+}
+
+export interface ConversationWorkflow {
+  status: ConversationWorkflowStatus
+  version: number
+  edited_at?: string | null
+  editor_name?: string | null
+  editor_id?: string | null
+  confirmed_at?: string | null
+  confirmed_by?: string | null
+  confirmer_id?: string | null
+  confirmation_comments?: string | null
+  archived_at?: string | null
+  archived_by?: string | null
+  archiver_id?: string | null
+}
+
+export interface ConsentConversation {
+  schema_version: string
+  module: string
+  positioning: '知情谈话辅助'
+  patient_context: {
+    surgery_name?: string | null
+    asa_class?: string | null
+    underlying_diseases: string[]
+    anesthesia_methods: string[]
+  }
+  summary: string
+  opening_statement: string
+  conversation_sections: ConversationSection[]
+  closing_checklist: string[]
+  workflow: ConversationWorkflow
+  disclaimer: string
+  trace: {
+    mode: string
+    generated_at: string
+  }
+}
+
 export interface ApiResponse<T> {
   code: number
   message: string
@@ -198,6 +314,8 @@ export interface AnalysisResultResponse {
   status: string
   risk_portrait?: RiskPortrait
   anesthesia_plan?: AnesthesiaPlanRecommendation
+  plan_risk_analysis?: PlanRiskAnalysis
+  consent_conversation?: ConsentConversation
   error_message?: string
   completed_at?: string
 }
@@ -212,4 +330,41 @@ export interface AnesthesiaPlanReviewRequest {
 export interface AnesthesiaPlanReviewResponse {
   task_id: string
   anesthesia_plan: AnesthesiaPlanRecommendation
+}
+
+export interface IndicatorConfirmationRequest {
+  reviewer_name: string
+  reviewer_id?: string
+  decision: IndicatorConfirmationDecision
+  comments?: string
+}
+
+export interface IndicatorConfirmationResponse {
+  task_id: string
+  plan_risk_analysis: PlanRiskAnalysis
+}
+
+export interface ConversationEditRequest {
+  editor_name: string
+  editor_id?: string
+  summary: string
+  opening_statement: string
+  conversation_sections: ConversationSection[]
+  closing_checklist: string[]
+}
+
+export interface ConversationConfirmRequest {
+  reviewer_name: string
+  reviewer_id?: string
+  comments?: string
+}
+
+export interface ConversationArchiveRequest {
+  archiver_name: string
+  archiver_id?: string
+}
+
+export interface ConversationResponse {
+  task_id: string
+  consent_conversation: ConsentConversation
 }

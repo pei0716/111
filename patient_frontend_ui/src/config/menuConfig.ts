@@ -33,5 +33,21 @@ export const menu_items: MenuItemConfig[] = [
     route: '/plan',
     order: 3,
     visible: true
+  },
+  {
+    id: 'plan-risk',
+    label: '方案风险审核',
+    icon: 'DataAnalysis',
+    route: '/plan-risk',
+    order: 4,
+    visible: true
+  },
+  {
+    id: 'conversation',
+    label: '知情谈话',
+    icon: 'ChatLineSquare',
+    route: '/conversation',
+    order: 5,
+    visible: true
   }
 ]

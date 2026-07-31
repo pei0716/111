@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "module": "麻醉方案风险识别与靶向关键指标分析模块",
+  "positioning": "风险审核辅助",
+  "summary": "风险审核发现心电图证据与循环风险结论存在冲突，需复核；空腹血糖轻度升高需明确干预方案；有创血压监测指征需依据心内科会诊结果调整；术后镇痛中非甾体抗炎药使用虽无禁忌但需确认消化道风险。以上关键指标均需麻醉医生确认后方可落实。",
+  "screening_basis": {
+    "anesthesia_methods": [
+      "全身麻醉（快速诱导气管插管）"
+    ],
+    "patient_factors": [
+      "原发性高血压（1级低危），长期服用氨氯地平",
+      "空腹血糖6.18 mmol/L，代谢风险中等",
+      "心电图报告“窦性心律；心电图正常”，但循环维度判定为高"
+    ],
+    "surgery_factors": [
+      "腹腔镜胆囊切除术，需建立气腹，可能影响循环与呼吸"
+    ]
+  },
+  "indicators": [
+    {
+      "id": "IND-001",
+      "category": "循环与监测",
+      "indicator": "心电图异常的真实性与心内科会诊结论",
+      "observed_value": "风险画像中循环维度证据为“窦性心律；心电图正常；未见明确急性ST-T改变”，但系统仍将其判定为高风险“心电图异常”，并建议心内科会诊；麻醉方案亦延续该要求。",
+      "abnormality": "方案冲突",
+      "anesthesia_risk": "若心电图确实正常，过度会诊可能导致手术延迟或不必要检查；若实际存在未被识别的异常（如非持续性ST-T改变或复杂性心律失常），则可能低估围术期心肌缺血、心律失常及心力衰竭风险，甚至影响麻醉方式与监测强度选择。",
+      "recommendation": "1. 请麻醉医生调阅原始心电图，必要时由心内科医生复核，明确是否存在临床意义的心电图异常。2. 若心电图正常，修正循环风险等级为“低”或“中”，相应减弱有创监测需求的紧迫性；若确认为异常，需获取心内科具体诊断、心功能分级及围术期心血管事件风险分层。",
+      "priority": "高",
+      "source_refs": [
+        "风险画像-循环维度 RULE-CIRCULATION-004",
+        "麻醉方案-术前准备项-心内科会诊",
+        "麻醉方案-监测项-强化循环功能监测"
+      ],
+      "confirmation_question": "请确认该患者心电图是否存在临床意义的异常？若有，心内科会诊结论及围术期心血管事件风险分层是什么？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-002",
+      "category": "监测与用药",
+      "indicator": "有创动脉血压监测的指征及时机",
+      "observed_value": "麻醉方案建议“可考虑行有创动脉血压持续监测”，但明确注明“若心电图实际为正常变异且心内科会诊确认无病理意义，可调整为每1-2分钟自动无创血压测量”。目前心电图状态存在冲突，故有创监测指征未定。",
+      "abnormality": "信息缺失",
+      "anesthesia_risk": "若无需有创监测而置入动脉导管，会增加穿刺相关并发症（血肿、缺血）和感染风险；若确实存在循环不稳风险却仅采用无创监测，可能延迟发现气腹、体位、麻醉引起的低血压或心肌缺血，导致处理不及时。",
+      "recommendation": "待心电图问题澄清后，依据心内科会诊意见和患者高血压控制情况、心功能状况决定。若存在高风险，应于麻醉诱导前完成有创动脉穿刺；若为低风险，可仅用无创并按需备用转换。",
+      "priority": "高",
+      "source_refs": [
+        "麻醉方案-监测项-强化循环功能监测",
+        "风险画像-循环维度"
+      ],
+      "confirmation_question": "结合心内科会诊结果，术中是否需要建立有创动脉血压监测？如需，置管时机和部位？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-003",
+      "category": "代谢",
+      "indicator": "空腹血糖6.18 mmol/L的临床意义与围术期处理",
+      "observed_value": "空腹血糖6.18 mmol/L，风险画像判定为代谢风险中，麻醉方案建议术中间断血糖监测，目标7.8-10.0 mmol/L，但未明确是否需进一步诊断或术前降糖干预。",
+      "abnormality": "需关注",
+      "anesthesia_risk": "若患者为未诊断的糖尿病或糖耐量减退，手术应激可能引发显著高血糖（>13.9 mmol/L），增加渗透性脱水、电解质紊乱、感染与伤口愈合不良风险；术中或术后控糖过严又可能诱发低血糖，尤其麻醉状态下不易察觉。",
+      "recommendation": "1. 酌情检测糖化血红蛋白（HbA1c）或行口服葡萄糖耐量试验，以明确糖代谢异常状态。2. 若确认糖尿病前期或糖尿病，需与内分泌科协商术前血糖优化方案。3. 术中严格执行每1-2小时血糖监测，并备好短效胰岛素及葡萄糖，避免血糖大幅波动。",
+      "priority": "中",
+      "source_refs": [
+        "风险画像-代谢维度 RULE-METABOLISM-002",
+        "麻醉方案-监测项-术中间断血糖监测",
+        "麻醉方案-术前准备项-代谢状态优化"
+      ],
+      "confirmation_question": "空腹血糖6.18 mmol/L是否需要进一步内分泌评估或术前降糖干预？术中血糖控制目标是否维持7.8-10.0 mmol/L？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-004",
+      "category": "患者特征",
+      "indicator": "术前血压控制水平与氨氯地平服药方案",
+      "observed_value": "患者有原发性高血压（1级低危），规律服用苯磺酸氨氯地平5mg qd，但未提供近期血压数值。麻醉方案推荐手术当日清晨照常服药，并建议术前测量血压记录。",
+      "abnormality": "信息缺失",
+      "anesthesia_risk": "若术前血压控制不佳（如>180/110 mmHg），可能增加心肌氧耗、诱发脑血管意外或肾损伤，甚至需延迟手术；若继续服用氨氯地平而血压已偏低，与麻醉药物协同可能导致诱导后严重低血压。",
+      "recommendation": "1. 术前访视时务必测量并记录血压，核对日常血压控制情况。2. 若血压在理想范围（<140/90 mmHg），按方案服药。3. 若明显升高或降低，需考虑推迟手术或调整降压方案，并备好短效升压/降压药物。",
+      "priority": "中",
+      "source_refs": [
+        "麻醉方案-术前准备项-血压管理与服药延续",
+        "麻醉方案-用药注意事项-麻醉诱导与维持药物选择"
+      ],
+      "confirmation_question": "患者目前血压控制情况如何？氨氯地平是否按方案于手术当日清晨服用？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    }
+  ],
+  "statistics": {
+    "total": 4,
+    "high_priority": 2,
+    "pending": 4,
+    "confirmed": 0,
+    "adjustment_required": 0,
+    "not_applicable": 0
+  },
+  "disclaimer": "本结果用于麻醉方案风险审核辅助，每项指标均须由麻醉医生结合原始资料确认，不构成医嘱。",
+  "trace": {
+    "mode": "llm_generated",
+    "source_risk_generated_at": "2026-07-31T08:08:31.386799+00:00",
+    "source_plan_generated_at": "2026-07-31T08:09:45.087663+00:00",
+    "generated_at": "2026-07-31T08:10:44.450423+00:00"
+  }
+}

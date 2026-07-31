@@ -6,22 +6,24 @@
     "sex": "女",
     "weight_kg": 61.0,
     "height_cm": 160.0,
-    "bmi": 23.87,
+    "bmi": 23.83,
     "bmi_source": "原始数据",
     "asa_class": "II",
-    "surgery_name": "腹腔镜胆囊切除术",
+    "surgery_name": "腹腔镜胆囊切除术（必要时技术中情况调整）",
     "surgery_urgency": null,
     "underlying_diseases": [
-      "原发性高血压"
+      "原发性高血压（1级，低危）"
     ],
     "allergy_history": [
       "否认明确药物、食物及乳胶过敏史"
     ],
-    "medication_history": [],
+    "medication_history": [
+      "苯磺酸氨氯地平片5 mg 每日1次"
+    ],
     "previous_anesthesia": {
       "had_anesthesia": false,
-      "complications": "无",
-      "recovery": "平稳",
+      "complications": "无严重并发症",
+      "recovery": "平稳返回病房",
       "ponv": null
     }
   },
@@ -29,14 +31,14 @@
   "data_completeness": {
     "assessed_dimensions": 7,
     "total_dimensions": 7,
-    "status": "不完整"
+    "status": "完整"
   },
-  "summary": "患者总体围术期风险等级为高，主要关注循环维度（心电图异常判为高风险）和代谢维度（空腹血糖轻度升高），呼吸维度因缺乏血氧饱和度而资料不足，其他维度风险较低或中等，需综合管理。",
+  "summary": "总体围术期风险为高，数据覆盖所有七个维度，无缺失信息。主要关注循环系统异常（心电图需心内科会诊）和代谢轻度异常（空腹血糖升高），其余维度风险较低或可控。",
   "risk_dimensions": [
     {
       "dimension": "气道",
       "risk_level": "中",
-      "overview": "Mallampati Ⅱ级，气道条件较好，仍需评估其他气道指标，准备常规气道管理工具，该维度风险判为中。",
+      "overview": "Mallampati II级，气道条件较好，但仍需评估其他气道指标并准备常规管理工具。",
       "findings": [
         {
           "rule_id": "RULE-AIRWAY-002",
@@ -55,13 +57,13 @@
     {
       "dimension": "循环",
       "risk_level": "高",
-      "overview": "心电图记录为“窦性心律；心电图正常；未见明确急性ST-T改变”，但规则判为高风险，需心内科会诊评估，术中加强心电监测。",
+      "overview": "心电图异常，建议心内科会诊评估，术中需加强心电监测。",
       "findings": [
         {
           "rule_id": "RULE-CIRCULATION-004",
           "risk_level": "高",
           "evidence": {
-            "ecg_abnormal": "窦性心律；心电图正常；未见明确急性ST-T改变。"
+            "ecg_abnormal": "窦性心律；心电图正常；未见明确急性 ST-T 改变。"
           },
           "advice": "心电图异常，需心内科会诊评估，术中加强心电监测",
           "basis_ids": [
@@ -74,7 +76,7 @@
     {
       "dimension": "呼吸",
       "risk_level": "低",
-      "overview": "呼吸频率18次/分，属正常范围，但缺乏血氧饱和度数据，呼吸评估资料不足，当前仅据呼吸频率判为低风险。",
+      "overview": "呼吸频率18次/分，正常范围内，呼吸系统风险较低。",
       "findings": [
         {
           "rule_id": "RULE-RESPIRATION-004",
@@ -93,7 +95,7 @@
     {
       "dimension": "凝血",
       "risk_level": "低",
-      "overview": "INR 1.02，血小板226×10⁹/L，凝血功能正常，出血风险较低，该维度风险低。",
+      "overview": "INR 1.02、血小板226×10⁹/L，凝血功能正常，出血风险较低。",
       "findings": [
         {
           "rule_id": "RULE-COAGULATION-005",
@@ -114,7 +116,7 @@
     {
       "dimension": "代谢",
       "risk_level": "中",
-      "overview": "空腹血糖6.18 mmol/L，轻度升高，判为中风险，需监测血糖，术中目标血糖7.8-10.0 mmol/L。",
+      "overview": "空腹血糖6.18 mmol/L，轻度升高，术中需监测血糖并控制在7.8-10.0 mmol/L。",
       "findings": [
         {
           "rule_id": "RULE-METABOLISM-002",
@@ -133,7 +135,7 @@
     {
       "dimension": "肝肾功能",
       "risk_level": "低",
-      "overview": "ALT 32 U/L，肌酐67 μmol/L，肝肾功能正常，药物代谢和排泄风险较低，该维度风险低。",
+      "overview": "ALT 32 U/L、肌酐67 μmol/L，肝肾功能正常，药物代谢与排泄风险较低。",
       "findings": [
         {
           "rule_id": "RULE-LIVER-005",
@@ -154,7 +156,7 @@
     {
       "dimension": "术后恢复",
       "risk_level": "中",
-      "overview": "ASA Ⅱ级，判为中风险，术后需加强监测，注意并发症预防。",
+      "overview": "ASA II级，术后需加强监测并及时预防并发症。",
       "findings": [
         {
           "rule_id": "RULE-RECOVERY-002",
@@ -171,9 +173,7 @@
       ]
     }
   ],
-  "missing_information": [
-    "血氧饱和度"
-  ],
+  "missing_information": [],
   "knowledge_sources": [
     {
       "id": "KB-AIRWAY-001",
@@ -258,6 +258,6 @@
       "RULE-RECOVERY-002",
       "RULE-RECOVERY-004"
     ],
-    "generated_at": "2026-07-31T07:07:35.768133+00:00"
+    "generated_at": "2026-07-31T08:08:31.386799+00:00"
   }
 }

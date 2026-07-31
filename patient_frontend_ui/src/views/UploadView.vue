@@ -242,9 +242,11 @@ const handleStartAnalysis = async () => {
       (status) => {
         analysis_store.updateStatus(status as any)
       },
-      (result, anesthesia_plan) => {
+      (result, anesthesia_plan, plan_risk_analysis, consent_conversation) => {
         analysis_store.setAnalysisResult(result)
         analysis_store.setAnesthesiaPlan(anesthesia_plan)
+        analysis_store.setPlanRiskAnalysis(plan_risk_analysis)
+        analysis_store.setConsentConversation(consent_conversation)
         upload_store.setAnalyzing(false)
         ElMessage.success('分析完成，正在跳转到结果页面...')
         router.push('/result')

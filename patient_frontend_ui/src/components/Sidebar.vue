@@ -40,7 +40,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { FirstAidKit, Upload, Document, DocumentChecked, Fold, Expand } from '@element-plus/icons-vue'
+import {
+  FirstAidKit,
+  Upload,
+  Document,
+  DocumentChecked,
+  DataAnalysis,
+  ChatLineSquare,
+  Fold,
+  Expand
+} from '@element-plus/icons-vue'
 import { menu_items } from '@/config/menuConfig'
 import { useNavigationStore } from '@/stores/navigation'
 
@@ -53,7 +62,9 @@ const current_menu_id = computed(() => navigation_store.current_menu_id)
 const icon_map: Record<string, any> = {
   Upload,
   Document,
-  DocumentChecked
+  DocumentChecked,
+  DataAnalysis,
+  ChatLineSquare
 }
 
 const getIconComponent = (icon_name: string) => {

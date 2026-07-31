@@ -29,6 +29,22 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '麻醉方案辅助推荐 - 麻醉科围术期智能辅助决策与培训系统'
     }
+  },
+  {
+    path: '/plan-risk',
+    name: 'PlanRiskAnalysis',
+    component: () => import('@/views/PlanRiskAnalysisView.vue'),
+    meta: {
+      title: '麻醉方案风险审核 - 麻醉科围术期智能辅助决策与培训系统'
+    }
+  },
+  {
+    path: '/conversation',
+    name: 'ConsentConversation',
+    component: () => import('@/views/ConsentConversationView.vue'),
+    meta: {
+      title: '麻醉知情谈话辅助 - 麻醉科围术期智能辅助决策与培训系统'
+    }
   }
 ]
 

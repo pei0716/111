@@ -51,6 +51,8 @@ class AnalysisResultResponse(BaseModel):
     status: AnalysisStatus
     risk_portrait: Optional[dict] = None
     anesthesia_plan: Optional[dict] = None
+    plan_risk_analysis: Optional[dict] = None
+    consent_conversation: Optional[dict] = None
     error_message: Optional[str] = None
     completed_at: Optional[datetime] = None
 
@@ -67,6 +69,55 @@ class AnesthesiaPlanReviewRequest(BaseModel):
 class AnesthesiaPlanReviewResponse(BaseModel):
     task_id: str
     anesthesia_plan: dict
+
+class IndicatorConfirmationDecision(str, Enum):
+    CONFIRMED = "confirmed"
+    ADJUSTMENT_REQUIRED = "adjustment_required"
+    NOT_APPLICABLE = "not_applicable"
+
+class IndicatorConfirmationRequest(BaseModel):
+    reviewer_name: str = Field(min_length=1, max_length=40)
+    reviewer_id: Optional[str] = Field(default=None, max_length=40)
+    decision: IndicatorConfirmationDecision
+    comments: Optional[str] = Field(default=None, max_length=500)
+
+class IndicatorConfirmationResponse(BaseModel):
+    task_id: str
+    plan_risk_analysis: dict
+
+class ConversationItemPayload(BaseModel):
+    id: str = Field(min_length=1, max_length=40)
+    topic: str = Field(min_length=1, max_length=200)
+    professional_version: str = Field(min_length=1, max_length=4000)
+    plain_language_version: str = Field(min_length=1, max_length=4000)
+    discussion_points: List[str] = Field(min_length=1)
+    source_refs: List[str] = Field(min_length=1)
+
+class ConversationSectionPayload(BaseModel):
+    key: str = Field(min_length=1, max_length=80)
+    label: str = Field(min_length=1, max_length=100)
+    items: List[ConversationItemPayload] = Field(min_length=1)
+
+class ConversationEditRequest(BaseModel):
+    editor_name: str = Field(min_length=1, max_length=40)
+    editor_id: Optional[str] = Field(default=None, max_length=40)
+    summary: str = Field(min_length=1, max_length=4000)
+    opening_statement: str = Field(min_length=1, max_length=4000)
+    conversation_sections: List[ConversationSectionPayload] = Field(min_length=1)
+    closing_checklist: List[str] = Field(min_length=1)
+
+class ConversationConfirmRequest(BaseModel):
+    reviewer_name: str = Field(min_length=1, max_length=40)
+    reviewer_id: Optional[str] = Field(default=None, max_length=40)
+    comments: Optional[str] = Field(default=None, max_length=500)
+
+class ConversationArchiveRequest(BaseModel):
+    archiver_name: str = Field(min_length=1, max_length=40)
+    archiver_id: Optional[str] = Field(default=None, max_length=40)
+
+class ConversationResponse(BaseModel):
+    task_id: str
+    consent_conversation: dict
 
 class ErrorResponse(BaseModel):
     error_code: int
