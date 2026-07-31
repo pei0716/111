@@ -54,6 +54,7 @@ export interface AnalysisState {
   task_id: string
   status: AnalysisStatus
   risk_portrait?: RiskPortrait
+  anesthesia_plan?: AnesthesiaPlanRecommendation
   error_message?: string
   created_at?: string
   completed_at?: string
@@ -126,6 +127,55 @@ export interface RiskPortrait {
   trace: TraceInfo
 }
 
+export type RecommendationPriority = '高' | '中' | '低'
+export type ReviewStatus = 'pending' | 'approved' | 'revision_required'
+export type ReviewDecision = 'approved' | 'revision_required'
+
+export interface AnesthesiaPlanItem {
+  title: string
+  recommendation: string
+  rationale: string
+  cautions: string[]
+  related_risks: string[]
+  priority: RecommendationPriority
+}
+
+export interface AnesthesiaPlanSection {
+  label: string
+  items: AnesthesiaPlanItem[]
+}
+
+export interface AnesthesiaPlanReview {
+  status: ReviewStatus
+  decision?: ReviewDecision | null
+  reviewer_name?: string | null
+  reviewer_id?: string | null
+  comments?: string | null
+  reviewed_at?: string | null
+}
+
+export interface AnesthesiaPlanRecommendation {
+  schema_version: string
+  module: string
+  positioning: '辅助推荐'
+  summary: string
+  patient_context: {
+    surgery_name?: string | null
+    asa_class?: string | null
+    overall_risk_level?: RiskLevel | null
+    data_completeness?: DataCompleteness | null
+    missing_information: string[]
+  }
+  review_focus: string[]
+  sections: Record<string, AnesthesiaPlanSection>
+  review: AnesthesiaPlanReview
+  disclaimer: string
+  trace: {
+    mode: string
+    generated_at: string
+  }
+}
+
 export interface ApiResponse<T> {
   code: number
   message: string
@@ -147,6 +197,19 @@ export interface AnalysisResultResponse {
   task_id: string
   status: string
   risk_portrait?: RiskPortrait
+  anesthesia_plan?: AnesthesiaPlanRecommendation
   error_message?: string
   completed_at?: string
+}
+
+export interface AnesthesiaPlanReviewRequest {
+  reviewer_name: string
+  reviewer_id?: string
+  decision: ReviewDecision
+  comments?: string
+}
+
+export interface AnesthesiaPlanReviewResponse {
+  task_id: string
+  anesthesia_plan: AnesthesiaPlanRecommendation
 }

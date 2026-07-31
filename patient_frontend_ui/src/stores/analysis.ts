@@ -1,12 +1,13 @@
 import { defineStore } from 'pinia'
 import { AnalysisStatus } from '@/types'
-import type { AnalysisState, RiskPortrait } from '@/types'
+import type { AnalysisState, RiskPortrait, AnesthesiaPlanRecommendation } from '@/types'
 
 export const useAnalysisStore = defineStore('analysis', {
   state: (): AnalysisState => ({
     task_id: '',
     status: AnalysisStatus.IDLE,
     risk_portrait: undefined,
+    anesthesia_plan: undefined,
     error_message: undefined,
     created_at: undefined,
     completed_at: undefined
@@ -33,6 +34,10 @@ export const useAnalysisStore = defineStore('analysis', {
       this.status = AnalysisStatus.COMPLETED
       this.completed_at = new Date().toISOString()
     },
+
+    setAnesthesiaPlan(anesthesia_plan: AnesthesiaPlanRecommendation) {
+      this.anesthesia_plan = anesthesia_plan
+    },
     
     setErrorMessage(error_message: string) {
       this.error_message = error_message
@@ -43,12 +48,14 @@ export const useAnalysisStore = defineStore('analysis', {
       this.status = AnalysisStatus.PROCESSING
       this.created_at = new Date().toISOString()
       this.error_message = undefined
+      this.anesthesia_plan = undefined
     },
     
     clearAnalysisState() {
       this.task_id = ''
       this.status = AnalysisStatus.IDLE
       this.risk_portrait = undefined
+      this.anesthesia_plan = undefined
       this.error_message = undefined
       this.created_at = undefined
       this.completed_at = undefined

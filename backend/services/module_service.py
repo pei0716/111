@@ -111,5 +111,47 @@ class ModuleTwoService:
         except json.JSONDecodeError as e:
             raise Exception(f"模块二输出JSON解析失败: {str(e)}")
 
+
+class ModuleThreeService:
+    @staticmethod
+    async def recommend_plan(risk_portrait: Dict) -> Dict:
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        project_root = os.path.dirname(backend_dir)
+        plan_agent_script = os.path.join(project_root, 'anesthesia_plan_agent', 'run_agent.py')
+
+        if not os.path.exists(plan_agent_script):
+            raise FileNotFoundError(f"模块三脚本不存在: {plan_agent_script}")
+
+        try:
+            input_file = os.path.join(project_root, 'output', 'risk_portrait.json')
+            with open(input_file, 'w', encoding='utf-8') as f:
+                json.dump(risk_portrait, f, ensure_ascii=False, indent=2)
+
+            cmd = [sys.executable, plan_agent_script]
+            result = await _run_script(cmd, settings.module3_timeout, project_root)
+
+            if result.returncode != 0:
+                raise _process_error("模块三", result)
+
+            output_file = os.path.join(project_root, 'output', 'anesthesia_plan_recommendation.json')
+            if not os.path.exists(output_file):
+                raise FileNotFoundError(f"模块三输出文件不存在: {output_file}")
+
+            with open(output_file, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except subprocess.TimeoutExpired:
+            raise Exception("模块三执行超时")
+        except json.JSONDecodeError as e:
+            raise Exception(f"模块三输出JSON解析失败: {str(e)}")
+
+    @staticmethod
+    def save_plan(anesthesia_plan: Dict) -> None:
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        project_root = os.path.dirname(backend_dir)
+        output_file = os.path.join(project_root, 'output', 'anesthesia_plan_recommendation.json')
+        with open(output_file, 'w', encoding='utf-8') as f:
+            json.dump(anesthesia_plan, f, ensure_ascii=False, indent=2)
+
 module_one_service = ModuleOneService()
 module_two_service = ModuleTwoService()
+module_three_service = ModuleThreeService()

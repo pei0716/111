@@ -21,6 +21,14 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '分析结果 - 麻醉科围术期智能辅助决策与培训系统'
     }
+  },
+  {
+    path: '/plan',
+    name: 'AnesthesiaPlan',
+    component: () => import('@/views/AnesthesiaPlanView.vue'),
+    meta: {
+      title: '麻醉方案辅助推荐 - 麻醉科围术期智能辅助决策与培训系统'
+    }
   }
 ]
 

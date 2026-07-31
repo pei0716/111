@@ -25,5 +25,13 @@ export const menu_items: MenuItemConfig[] = [
     route: '/result',
     order: 2,
     visible: true
+  },
+  {
+    id: 'plan',
+    label: '麻醉方案',
+    icon: 'DocumentChecked',
+    route: '/plan',
+    order: 3,
+    visible: true
   }
 ]

@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     
     module2_url: str = "http://localhost:8002/analyze"
     module2_timeout: int = 300
+
+    module3_timeout: int = 300
     
     cors_origins: List[str] = ["http://localhost:5173", "http://localhost:3000"]
     

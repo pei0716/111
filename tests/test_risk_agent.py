@@ -2,13 +2,9 @@ from __future__ import annotations
 
 import json
 import unittest
-from pathlib import Path
 
 from risk_agent import PerioperativeRiskAgent
 from risk_agent.llm import OpenAICompatibleClient, _parse_json_object
-
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class FailingLLM:
@@ -49,7 +45,12 @@ class FakeSDKClient:
 
 class PerioperativeRiskAgentTests(unittest.TestCase):
     def test_sparse_module_one_output_is_not_mislabelled_low_risk(self):
-        payload = json.loads((ROOT / "output" / "preoperative_assessment.json").read_text(encoding="utf-8"))
+        payload = {
+            "姓名": "测试患者",
+            "住院号": "TEST-001",
+            "手术名称": "腹腔镜胆囊切除术",
+            "呼吸频率": 18,
+        }
         result = PerioperativeRiskAgent.default().analyze(payload)
 
         self.assertEqual(result["overall_risk_level"], "信息不足")

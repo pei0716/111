@@ -7,10 +7,11 @@ import logging
 from models.schemas import (
     FileUploadResponse, FileListResponse, FileInfo,
     AnalysisStartRequest, AnalysisStartResponse,
-    AnalysisResultResponse, AnalysisStatus
+    AnalysisResultResponse, AnalysisStatus,
+    AnesthesiaPlanReviewRequest, AnesthesiaPlanReviewResponse
 )
 from services.file_service import file_storage_service
-from services.module_service import module_one_service, module_two_service
+from services.module_service import module_one_service, module_two_service, module_three_service
 from config import settings
 
 router = APIRouter()
@@ -27,9 +28,13 @@ async def run_analysis_task(task_id: str, file_paths: List[str]):
         risk_portrait = await module_two_service.analyze_risk(preoperative_assessment)
         logger.info(f"模块二执行完成: {task_id}")
 
+        anesthesia_plan = await module_three_service.recommend_plan(risk_portrait)
+        logger.info(f"模块三执行完成: {task_id}")
+
         task_storage[task_id].update({
             'status': AnalysisStatus.COMPLETED,
             'risk_portrait': risk_portrait,
+            'anesthesia_plan': anesthesia_plan,
             'completed_at': datetime.now()
         })
     except Exception as e:
@@ -151,6 +156,7 @@ async def get_analysis_result(task_id: str):
             task_id=task_id,
             status=task['status'],
             risk_portrait=task.get('risk_portrait'),
+            anesthesia_plan=task.get('anesthesia_plan'),
             error_message=task.get('error_message'),
             completed_at=task.get('completed_at')
         )
@@ -160,3 +166,42 @@ async def get_analysis_result(task_id: str):
     except Exception as e:
         logger.error(f"分析结果查询失败: {str(e)}")
         raise HTTPException(status_code=500, detail=f"分析结果查询失败: {str(e)}")
+
+
+@router.post(
+    "/analysis/plan/{task_id}/review",
+    response_model=AnesthesiaPlanReviewResponse
+)
+async def review_anesthesia_plan(task_id: str, request: AnesthesiaPlanReviewRequest):
+    if task_id not in task_storage:
+        raise HTTPException(status_code=404, detail="任务不存在")
+
+    task = task_storage[task_id]
+    if task['status'] != AnalysisStatus.COMPLETED or not task.get('anesthesia_plan'):
+        raise HTTPException(status_code=409, detail="麻醉方案尚未生成完成")
+
+    reviewer_name = request.reviewer_name.strip()
+    if not reviewer_name:
+        raise HTTPException(status_code=400, detail="审核医生姓名不能为空")
+    if request.decision.value == "revision_required" and not (request.comments or '').strip():
+        raise HTTPException(status_code=400, detail="标记为需修改时必须填写修改意见")
+
+    reviewed_at = datetime.now()
+    review_status = (
+        "approved" if request.decision.value == "approved" else "revision_required"
+    )
+    task['anesthesia_plan']['review'] = {
+        'status': review_status,
+        'decision': request.decision.value,
+        'reviewer_name': reviewer_name,
+        'reviewer_id': request.reviewer_id.strip() if request.reviewer_id else None,
+        'comments': request.comments.strip() if request.comments else None,
+        'reviewed_at': reviewed_at.isoformat()
+    }
+    module_three_service.save_plan(task['anesthesia_plan'])
+    logger.info(f"麻醉方案审核完成: {task_id} - {review_status} - {reviewer_name}")
+
+    return AnesthesiaPlanReviewResponse(
+        task_id=task_id,
+        anesthesia_plan=task['anesthesia_plan']
+    )

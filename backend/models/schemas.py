@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List
 from datetime import datetime
 from enum import Enum
@@ -50,8 +50,23 @@ class AnalysisResultResponse(BaseModel):
     task_id: str
     status: AnalysisStatus
     risk_portrait: Optional[dict] = None
+    anesthesia_plan: Optional[dict] = None
     error_message: Optional[str] = None
     completed_at: Optional[datetime] = None
+
+class ReviewDecision(str, Enum):
+    APPROVED = "approved"
+    REVISION_REQUIRED = "revision_required"
+
+class AnesthesiaPlanReviewRequest(BaseModel):
+    reviewer_name: str = Field(min_length=1, max_length=40)
+    reviewer_id: Optional[str] = Field(default=None, max_length=40)
+    decision: ReviewDecision
+    comments: Optional[str] = Field(default=None, max_length=500)
+
+class AnesthesiaPlanReviewResponse(BaseModel):
+    task_id: str
+    anesthesia_plan: dict
 
 class ErrorResponse(BaseModel):
     error_code: int

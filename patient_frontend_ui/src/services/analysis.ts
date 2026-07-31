@@ -1,5 +1,12 @@
 import { api_service } from './api'
-import type { RiskPortrait, AnalysisStartResponse, AnalysisResultResponse } from '@/types'
+import type {
+  RiskPortrait,
+  AnesthesiaPlanRecommendation,
+  AnesthesiaPlanReviewRequest,
+  AnesthesiaPlanReviewResponse,
+  AnalysisStartResponse,
+  AnalysisResultResponse
+} from '@/types'
 
 export class AnalysisService {
   private static readonly POLL_INTERVAL = 2000
@@ -16,11 +23,18 @@ export class AnalysisService {
   static async getTaskStatus(task_id: string): Promise<{ status: string }> {
     return api_service.get<{ status: string }>(`/analysis/status/${task_id}`)
   }
+
+  static async reviewAnesthesiaPlan(
+    task_id: string,
+    review: AnesthesiaPlanReviewRequest
+  ): Promise<AnesthesiaPlanReviewResponse> {
+    return api_service.post<AnesthesiaPlanReviewResponse>(`/analysis/plan/${task_id}/review`, review)
+  }
   
   static async pollAnalysisResult(
     task_id: string,
     on_status_change?: (status: string) => void,
-    on_complete?: (result: RiskPortrait) => void,
+    on_complete?: (result: RiskPortrait, anesthesia_plan: AnesthesiaPlanRecommendation) => void,
     on_error?: (error: Error) => void
   ): Promise<RiskPortrait> {
     const start_time = Date.now()
@@ -43,7 +57,10 @@ export class AnalysisService {
             if (!response.risk_portrait) {
               throw new Error('分析已完成，但未返回风险评估结果')
             }
-            on_complete?.(response.risk_portrait)
+            if (!response.anesthesia_plan) {
+              throw new Error('分析已完成，但未返回麻醉方案辅助推荐')
+            }
+            on_complete?.(response.risk_portrait, response.anesthesia_plan)
             resolve(response.risk_portrait)
           } else if (status === 'failed') {
             const response = await this.getAnalysisResult(task_id)

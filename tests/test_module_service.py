@@ -5,7 +5,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, mock_open, patch
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -13,7 +13,11 @@ BACKEND_DIR = PROJECT_ROOT / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
 config_module = types.ModuleType("config")
-config_module.settings = types.SimpleNamespace(module1_timeout=300, module2_timeout=300)
+config_module.settings = types.SimpleNamespace(
+    module1_timeout=300,
+    module2_timeout=300,
+    module3_timeout=300,
+)
 sys.modules.setdefault("config", config_module)
 
 from services import module_service
@@ -70,6 +74,24 @@ class ScriptEnvironmentTests(unittest.IsolatedAsyncioTestCase):
         self.assertIs(completed, result)
         self.assertEqual("utf-8", run.call_args.kwargs["env"]["PYTHONIOENCODING"])
         self.assertEqual("replace", run.call_args.kwargs["errors"])
+
+
+class ModuleThreeServiceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_module_three_runs_agent_and_reads_recommendation(self):
+        process_result = subprocess.CompletedProcess([], 0, stdout="ok", stderr="")
+        recommendation = '{"positioning":"辅助推荐","sections":{}}'
+
+        with (
+            patch.object(module_service.os.path, "exists", return_value=True),
+            patch.object(module_service, "_run_script", AsyncMock(return_value=process_result)) as run_script,
+            patch("builtins.open", mock_open(read_data=recommendation)),
+        ):
+            result = await module_service.ModuleThreeService.recommend_plan({"overall_risk_level": "中"})
+
+        self.assertEqual("辅助推荐", result["positioning"])
+        command = run_script.await_args.args[0]
+        self.assertEqual(sys.executable, command[0])
+        self.assertTrue(command[1].endswith(os.path.join("anesthesia_plan_agent", "run_agent.py")))
 
 
 if __name__ == "__main__":

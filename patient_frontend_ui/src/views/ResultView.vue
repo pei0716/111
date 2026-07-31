@@ -9,10 +9,16 @@
     <div v-else class="result-content">
       <div class="result-header">
         <h2 class="result-title">围术期风险分析结果</h2>
-        <el-button @click="goToUpload">
-          <el-icon><Back /></el-icon>
-          重新分析
-        </el-button>
+        <div class="result-actions">
+          <el-button v-if="analysis_store.anesthesia_plan" type="primary" @click="router.push('/plan')">
+            <el-icon><DocumentChecked /></el-icon>
+            麻醉方案
+          </el-button>
+          <el-button @click="goToUpload">
+            <el-icon><Back /></el-icon>
+            重新分析
+          </el-button>
+        </div>
       </div>
       
       <div class="result-grid">
@@ -62,7 +68,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { Back, WarningFilled } from '@element-plus/icons-vue'
+import { Back, DocumentChecked, WarningFilled } from '@element-plus/icons-vue'
 import PatientOverviewCard from '@/components/PatientOverviewCard.vue'
 import OverallRiskCard from '@/components/OverallRiskCard.vue'
 import DimensionCard from '@/components/DimensionCard.vue'
@@ -102,6 +108,11 @@ const goToUpload = () => {
   font-size: 24px;
   font-weight: 600;
   color: #303133;
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
 }
 
 .result-grid {
