@@ -23,7 +23,7 @@
           </div>
           <p>按麻醉方式、患者因素与手术风险筛选靶向关键指标</p>
         </div>
-        <el-button @click="router.push('/plan')">
+        <el-button @click="router.push('/doctor/plan')">
           <el-icon><Back /></el-icon>
           麻醉方案
         </el-button>

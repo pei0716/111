@@ -32,7 +32,9 @@ export const useNavigationStore = defineStore('navigation', {
     
     findMenuItemByRoute(route: string, items: MenuItemConfig[]): MenuItemConfig | undefined {
       for (const item of items) {
-        if (item.route === route) {
+        if (item.route === route || (
+          item.route !== '/' && route.startsWith(`${item.route}/`)
+        )) {
           return item
         }
         if (item.children) {

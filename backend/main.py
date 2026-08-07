@@ -5,6 +5,7 @@ import os
 
 from config import settings
 from api.files import router as files_router
+from api.training import router as training_router
 
 if not os.path.exists("logs"):
     os.makedirs("logs")
@@ -35,6 +36,7 @@ app.add_middleware(
 )
 
 app.include_router(files_router, prefix="/api/v1")
+app.include_router(training_router, prefix="/api/v1")
 
 @app.get("/")
 async def root():

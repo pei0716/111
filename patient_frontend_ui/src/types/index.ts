@@ -368,3 +368,66 @@ export interface ConversationResponse {
   task_id: string
   consent_conversation: ConsentConversation
 }
+
+export interface TrainingCaseSummary {
+  id: string
+  title: string
+  category: string
+  difficulty: string
+  estimated_minutes: number
+  focus: string[]
+  patient_profile: string
+  initial_assessment: string
+}
+
+export interface TrainingQuestionOption {
+  id: string
+  text: string
+}
+
+export interface TrainingQuestion {
+  id: string
+  prompt: string
+  dimension: string
+  options: TrainingQuestionOption[]
+}
+
+export interface TrainingCase extends TrainingCaseSummary {
+  questions: TrainingQuestion[]
+}
+
+export interface TrainingDecisionResult {
+  question_id: string
+  question: string
+  selected_option_id?: string | null
+  selected_option_text: string
+  score: number
+  max_score: number
+  critical_error: boolean
+  feedback: string
+  recommended_option_id: string
+}
+
+export interface TrainingReport {
+  attempt_id: string
+  case_id: string
+  case_title: string
+  mode: string
+  elapsed_seconds: number
+  completed_at: string
+  overall_score: number
+  grade: string
+  passed: boolean
+  dimension_scores: Record<string, { score: number; max_score: number; percentage: number }>
+  critical_errors: Array<{ question_id: string; question: string }>
+  decision_results: TrainingDecisionResult[]
+  feedback: {
+    summary: string
+    strengths: string[]
+    improvements: string[]
+    next_steps: string[]
+    mode: string
+    llm_error?: string
+  }
+  disclaimer: string
+}

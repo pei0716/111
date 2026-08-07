@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Optional, List, Dict
 from datetime import datetime
 from enum import Enum
 
@@ -123,3 +123,17 @@ class ErrorResponse(BaseModel):
     error_code: int
     error_message: str
     details: Optional[dict] = None
+
+class TrainingEvaluationRequest(BaseModel):
+    case_id: str = Field(min_length=1, max_length=100)
+    answers: Dict[str, str] = Field(default_factory=dict)
+    elapsed_seconds: int = Field(default=0, ge=0, le=24 * 60 * 60)
+
+class TrainingCaseListResponse(BaseModel):
+    cases: List[dict]
+
+class TrainingCaseDetailResponse(BaseModel):
+    case: dict
+
+class TrainingEvaluationResponse(BaseModel):
+    report: dict

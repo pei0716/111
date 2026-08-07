@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   FirstAidKit,
   Upload,
@@ -47,24 +47,31 @@ import {
   DocumentChecked,
   DataAnalysis,
   ChatLineSquare,
+  Collection,
+  Setting,
   Fold,
   Expand
 } from '@element-plus/icons-vue'
-import { menu_items } from '@/config/menuConfig'
+import { getMenuItems, type AppRole } from '@/config/menuConfig'
 import { useNavigationStore } from '@/stores/navigation'
 
 const router = useRouter()
+const route = useRoute()
 const navigation_store = useNavigationStore()
 
 const is_collapsed = computed(() => navigation_store.sidebar_collapsed)
 const current_menu_id = computed(() => navigation_store.current_menu_id)
+const role = computed(() => (route.meta.role || 'doctor') as AppRole)
+const menu_items = computed(() => getMenuItems(role.value))
 
 const icon_map: Record<string, any> = {
   Upload,
   Document,
   DocumentChecked,
   DataAnalysis,
-  ChatLineSquare
+  ChatLineSquare,
+  Collection,
+  Setting
 }
 
 const getIconComponent = (icon_name: string) => {
@@ -72,7 +79,7 @@ const getIconComponent = (icon_name: string) => {
 }
 
 const handleMenuSelect = (menu_id: string) => {
-  const item = menu_items.find(i => i.id === menu_id)
+  const item = menu_items.value.find(i => i.id === menu_id)
   if (item && item.route) {
     navigation_store.setActiveMenu(menu_id)
     router.push(item.route)

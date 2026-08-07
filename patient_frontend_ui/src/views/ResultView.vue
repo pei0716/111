@@ -120,7 +120,7 @@ const handleRiskJsonSelected = async (event: Event) => {
 }
 
 const goToUpload = () => {
-  router.push('/upload')
+  router.push('/doctor/upload')
 }
 </script>
 

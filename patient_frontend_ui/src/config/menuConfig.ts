@@ -9,12 +9,14 @@ export interface MenuItemConfig {
   children?: MenuItemConfig[]
 }
 
-export const menu_items: MenuItemConfig[] = [
+export type AppRole = 'doctor' | 'training' | 'management'
+
+export const doctor_menu_items: MenuItemConfig[] = [
   {
     id: 'upload',
     label: '文件上传',
     icon: 'Upload',
-    route: '/upload',
+    route: '/doctor/upload',
     order: 1,
     visible: true
   },
@@ -22,7 +24,7 @@ export const menu_items: MenuItemConfig[] = [
     id: 'result',
     label: '风险画像',
     icon: 'Document',
-    route: '/result',
+    route: '/doctor/result',
     order: 2,
     visible: true
   },
@@ -30,7 +32,7 @@ export const menu_items: MenuItemConfig[] = [
     id: 'plan',
     label: '麻醉方案',
     icon: 'DocumentChecked',
-    route: '/plan',
+    route: '/doctor/plan',
     order: 3,
     visible: true
   },
@@ -38,7 +40,7 @@ export const menu_items: MenuItemConfig[] = [
     id: 'plan-risk',
     label: '方案风险审核',
     icon: 'DataAnalysis',
-    route: '/plan-risk',
+    route: '/doctor/plan-risk',
     order: 4,
     visible: true
   },
@@ -46,8 +48,38 @@ export const menu_items: MenuItemConfig[] = [
     id: 'conversation',
     label: '知情谈话',
     icon: 'ChatLineSquare',
-    route: '/conversation',
+    route: '/doctor/conversation',
     order: 5,
     visible: true
   }
 ]
+
+export const training_menu_items: MenuItemConfig[] = [
+  {
+    id: 'training-cases',
+    label: '病例训练库',
+    icon: 'Collection',
+    route: '/training',
+    order: 1,
+    visible: true
+  }
+]
+
+export const management_menu_items: MenuItemConfig[] = [
+  {
+    id: 'management-home',
+    label: '管理端概览',
+    icon: 'Setting',
+    route: '/management',
+    order: 1,
+    visible: true
+  }
+]
+
+export const getMenuItems = (role: AppRole): MenuItemConfig[] => {
+  if (role === 'training') return training_menu_items
+  if (role === 'management') return management_menu_items
+  return doctor_menu_items
+}
+
+export const menu_items = doctor_menu_items

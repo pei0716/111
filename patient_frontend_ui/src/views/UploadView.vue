@@ -217,7 +217,7 @@ const handleViewDemo = () => {
   }
   
   analysis_store.setAnalysisResult(demo_data)
-  router.push('/result')
+    router.push('/doctor/result')
 }
 
 const handleStartAnalysis = async () => {
@@ -249,7 +249,7 @@ const handleStartAnalysis = async () => {
         analysis_store.setConsentConversation(consent_conversation)
         upload_store.setAnalyzing(false)
         ElMessage.success('分析完成，正在跳转到结果页面...')
-        router.push('/result')
+        router.push('/doctor/result')
       },
       (error) => {
         analysis_store.setErrorMessage(error.message)

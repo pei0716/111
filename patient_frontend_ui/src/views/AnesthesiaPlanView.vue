@@ -30,7 +30,7 @@
             <span>总体风险 {{ anesthesia_plan.patient_context.overall_risk_level || '待确认' }}</span>
           </div>
         </div>
-        <el-button @click="router.push('/result')">
+        <el-button @click="router.push('/doctor/result')">
           <el-icon><Back /></el-icon>
           风险画像
         </el-button>

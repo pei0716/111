@@ -37,7 +37,7 @@
             </template>
           </div>
         </div>
-        <el-button @click="router.push('/plan-risk')">
+        <el-button @click="router.push('/doctor/plan-risk')">
           <el-icon><Back /></el-icon>
           方案风险审核
         </el-button>

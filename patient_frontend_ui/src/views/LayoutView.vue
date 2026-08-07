@@ -7,6 +7,10 @@
         <div class="header-content">
           <h1 class="system-title">麻醉科围术期智能辅助决策与培训系统</h1>
           <div class="header-actions">
+            <el-button text @click="router.push('/')">
+              <el-icon><SwitchButton /></el-icon>
+              切换工作空间
+            </el-button>
             <el-button text @click="showHelp">
               <el-icon><QuestionFilled /></el-icon>
               帮助文档
@@ -35,11 +39,11 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { QuestionFilled, WarningFilled } from '@element-plus/icons-vue'
+import { QuestionFilled, SwitchButton, WarningFilled } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import Sidebar from '@/components/Sidebar.vue'
 import { useNavigationStore } from '@/stores/navigation'
-import { menu_items } from '@/config/menuConfig'
+import { getMenuItems, type AppRole } from '@/config/menuConfig'
 
 const route = useRoute()
 const router = useRouter()
@@ -48,7 +52,10 @@ const navigation_store = useNavigationStore()
 const is_sidebar_collapsed = computed(() => navigation_store.sidebar_collapsed)
 
 watch(() => route.path, (new_path) => {
-  navigation_store.syncMenuFromRoute(new_path, menu_items)
+  navigation_store.syncMenuFromRoute(
+    new_path,
+    getMenuItems((route.meta.role || 'doctor') as AppRole)
+  )
 }, { immediate: true })
 
 const showHelp = () => {

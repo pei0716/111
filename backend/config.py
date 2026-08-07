@@ -19,7 +19,12 @@ class Settings(BaseSettings):
     module4_timeout: int = 300
     module5_timeout: int = 300
     
-    cors_origins: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    cors_origins: List[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
     
     log_level: str = "INFO"
     log_file: str = "./logs/app.log"
