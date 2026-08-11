@@ -67,3 +67,64 @@
 2026-08-07 09:06:08,036 - httpx - INFO - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
 2026-08-07 09:30:42,263 - main - INFO - 应用启动成功: 麻醉科围术期智能辅助决策系统API v1.0.0
 2026-08-07 09:32:17,788 - main - INFO - 应用启动成功: 麻醉科围术期智能辅助决策系统API v1.0.0
+2026-08-07 09:39:10,515 - httpx - INFO - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-08-09 08:28:11,063 - main - INFO - 应用启动成功: 麻醉科围术期智能辅助决策系统API v1.0.0
+2026-08-09 08:29:23,006 - api.files - INFO - 文件上传成功: 7f728daf-d124-4d68-a343-ad9e188a418b - 01_检验单.pdf
+2026-08-11 11:13:08,176 - main - INFO - 应用启动成功: 麻醉科围术期智能辅助决策系统API v1.0.0
+2026-08-11 11:15:52,681 - main - INFO - 应用启动成功: 麻醉科围术期智能辅助决策系统API v1.0.0
+2026-08-11 11:19:06,867 - main - INFO - 应用启动成功: 麻醉科围术期智能辅助决策系统API v1.0.0
+2026-08-11 11:23:35,579 - api.files - INFO - 文件上传成功: 03e27b7e-c507-4072-84f2-6ec867cefa4d - 01_检验单.pdf
+2026-08-11 11:23:55,850 - api.files - INFO - 文件上传成功: d7ae8a12-b713-4c3c-a0c3-22e0721b2adc - 02_影像报告.pdf
+2026-08-11 11:23:58,670 - api.files - INFO - 文件上传成功: 8f1cc6fc-41fb-4b50-90bf-95efe21b2a50 - 03_心电图报告.pdf
+2026-08-11 11:24:01,920 - api.files - INFO - 文件上传成功: 748411e8-85fa-4511-9f60-d0dc35a86a6b - 04_入院记录.pdf
+2026-08-11 11:24:04,558 - api.files - INFO - 文件上传成功: b51ecce0-a7c2-489a-aff6-92ecbca595e2 - 05_手术申请单.pdf
+2026-08-11 11:24:07,254 - api.files - INFO - 文件上传成功: 6365ca68-1297-4829-ad7f-40baa1a7580e - 06_既往麻醉记录.pdf
+2026-08-11 11:24:07,911 - api.files - INFO - 分析任务启动: f4c4938b-ebd3-4154-bd76-ea86dbfdaaad
+2026-08-11 11:25:01,841 - api.files - INFO - 模块一执行完成: f4c4938b-ebd3-4154-bd76-ea86dbfdaaad
+2026-08-11 11:25:09,493 - api.files - INFO - 模块二执行完成: f4c4938b-ebd3-4154-bd76-ea86dbfdaaad
+2026-08-11 11:26:52,766 - api.files - INFO - 模块三执行完成: f4c4938b-ebd3-4154-bd76-ea86dbfdaaad
+2026-08-11 11:28:05,484 - api.files - INFO - 模块四执行完成: f4c4938b-ebd3-4154-bd76-ea86dbfdaaad
+2026-08-11 11:28:54,159 - api.files - ERROR - 分析任务执行失败: f4c4938b-ebd3-4154-bd76-ea86dbfdaaad - 模块五执行失败: 模块五执行失败: 大模型返回内容为空
+Traceback (most recent call last):
+  File "D:\CODE\111\anesthesia_conversation_agent\run_agent.py", line 39, in main
+    conversation = agent.generate(
+                   ^^^^^^^^^^^^^^^
+  File "D:\CODE\111\anesthesia_conversation_agent\agent.py", line 96, in generate
+    generated = self.llm_client.generate_json(SYSTEM_PROMPT, {
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODE\111\risk_agent\llm.py", line 112, in generate_json
+    return _parse_json_object(content)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODE\111\risk_agent\llm.py", line 24, in _parse_json_object
+    raise RuntimeError("大模型返回内容为空")
+RuntimeError: 大模型返回内容为空
+初始化麻醉知情谈话辅助生成智能体...
+开始生成个体化谈话提纲...
+Traceback (most recent call last):
+  File "D:\CODE\111\backend\api\files.py", line 49, in run_analysis_task
+    consent_conversation = await module_five_service.generate_conversation(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODE\111\backend\services\module_service.py", line 237, in generate_conversation
+    raise _process_error("模块五", result)
+RuntimeError: 模块五执行失败: 模块五执行失败: 大模型返回内容为空
+Traceback (most recent call last):
+  File "D:\CODE\111\anesthesia_conversation_agent\run_agent.py", line 39, in main
+    conversation = agent.generate(
+                   ^^^^^^^^^^^^^^^
+  File "D:\CODE\111\anesthesia_conversation_agent\agent.py", line 96, in generate
+    generated = self.llm_client.generate_json(SYSTEM_PROMPT, {
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODE\111\risk_agent\llm.py", line 112, in generate_json
+    return _parse_json_object(content)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\CODE\111\risk_agent\llm.py", line 24, in _parse_json_object
+    raise RuntimeError("大模型返回内容为空")
+RuntimeError: 大模型返回内容为空
+初始化麻醉知情谈话辅助生成智能体...
+开始生成个体化谈话提纲...
+2026-08-11 11:29:54,747 - api.files - INFO - 分析任务启动: 41e0dd5d-5cce-400c-aa93-cf79003b3ec2
+2026-08-11 11:30:42,130 - api.files - INFO - 模块一执行完成: 41e0dd5d-5cce-400c-aa93-cf79003b3ec2
+2026-08-11 11:30:49,058 - api.files - INFO - 模块二执行完成: 41e0dd5d-5cce-400c-aa93-cf79003b3ec2
+2026-08-11 11:31:57,262 - api.files - INFO - 模块三执行完成: 41e0dd5d-5cce-400c-aa93-cf79003b3ec2
+2026-08-11 11:33:24,336 - api.files - INFO - 模块四执行完成: 41e0dd5d-5cce-400c-aa93-cf79003b3ec2
+2026-08-11 11:35:46,420 - api.files - INFO - 模块五执行完成: 41e0dd5d-5cce-400c-aa93-cf79003b3ec2

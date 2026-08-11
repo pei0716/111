@@ -431,3 +431,38 @@ export interface TrainingReport {
   }
   disclaimer: string
 }
+
+export interface ManagedTrainingOption extends TrainingQuestionOption {
+  score: number
+  critical_error: boolean
+  feedback: string
+}
+
+export interface ManagedTrainingQuestion extends Omit<TrainingQuestion, 'options'> {
+  max_score: number
+  recommended_option: string
+  options: ManagedTrainingOption[]
+}
+
+export interface ManagedTrainingCase extends TrainingCaseSummary {
+  publication_status: 'draft' | 'published' | 'offline'
+  questions: ManagedTrainingQuestion[]
+}
+
+export interface ManagementClinicalCase {
+  task_id: string
+  status: string
+  created_at?: string | null
+  completed_at?: string | null
+  file_names: string[]
+  patient: {
+    age?: number | null
+    sex?: string | null
+    asa_class?: string | null
+    surgery_name?: string | null
+  }
+  overall_risk_level?: string | null
+  has_anesthesia_plan: boolean
+  has_plan_risk_analysis: boolean
+  has_consent_conversation: boolean
+}

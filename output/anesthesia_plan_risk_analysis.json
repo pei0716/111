@@ -2,36 +2,43 @@
   "schema_version": "1.0",
   "module": "麻醉方案风险识别与靶向关键指标分析模块",
   "positioning": "风险审核辅助",
-  "summary": "风险审核发现心电图证据与循环风险结论存在冲突，需复核；空腹血糖轻度升高需明确干预方案；有创血压监测指征需依据心内科会诊结果调整；术后镇痛中非甾体抗炎药使用虽无禁忌但需确认消化道风险。以上关键指标均需麻醉医生确认后方可落实。",
+  "summary": "风险审核发现8项需麻醉医生确认的关键指标：1项方案冲突（心电图规则判定异常与原始描述正常矛盾），2项信息缺失（血氧饱和度、降压药用药史），5项需关注（空腹血糖、气道评估补充、NSAIDs镇痛风险、首次麻醉、气腹循环影响）。建议优先复核心电图以决定手术时机，并补充缺失信息后再最终确认麻醉方案。",
   "screening_basis": {
     "anesthesia_methods": [
-      "全身麻醉（快速诱导气管插管）"
+      "气管插管全身麻醉",
+      "联合区域阻滞技术（TAP阻滞/切口浸润）"
     ],
     "patient_factors": [
-      "原发性高血压（1级低危），长期服用氨氯地平",
-      "空腹血糖6.18 mmol/L，代谢风险中等",
-      "心电图报告“窦性心律；心电图正常”，但循环维度判定为高"
+      "女性58岁",
+      "ASA II级",
+      "原发性高血压（1级，低危）",
+      "心电图异常（规则冲突）",
+      "空腹血糖6.18mmol/L轻度升高",
+      "Mallampati II级但气道评估不全",
+      "无既往麻醉史",
+      "血氧饱和度缺失"
     ],
     "surgery_factors": [
-      "腹腔镜胆囊切除术，需建立气腹，可能影响循环与呼吸"
+      "腹腔镜胆囊切除术（气腹、头高位影响循环/呼吸）",
+      "术后恶心呕吐高危因素（女性、腹腔镜手术）",
+      "必要时术中情况调整"
     ]
   },
   "indicators": [
     {
       "id": "IND-001",
-      "category": "循环与监测",
-      "indicator": "心电图异常的真实性与心内科会诊结论",
-      "observed_value": "风险画像中循环维度证据为“窦性心律；心电图正常；未见明确急性ST-T改变”，但系统仍将其判定为高风险“心电图异常”，并建议心内科会诊；麻醉方案亦延续该要求。",
+      "category": "患者特征",
+      "indicator": "心电图异常",
+      "observed_value": "规则判定为异常；原始描述为窦性心律、心电图正常、未见明确急性ST-T改变",
       "abnormality": "方案冲突",
-      "anesthesia_risk": "若心电图确实正常，过度会诊可能导致手术延迟或不必要检查；若实际存在未被识别的异常（如非持续性ST-T改变或复杂性心律失常），则可能低估围术期心肌缺血、心律失常及心力衰竭风险，甚至影响麻醉方式与监测强度选择。",
-      "recommendation": "1. 请麻醉医生调阅原始心电图，必要时由心内科医生复核，明确是否存在临床意义的心电图异常。2. 若心电图正常，修正循环风险等级为“低”或“中”，相应减弱有创监测需求的紧迫性；若确认为异常，需获取心内科具体诊断、心功能分级及围术期心血管事件风险分层。",
+      "anesthesia_risk": "潜在心脏疾病可能未被识别，麻醉诱导与维持期间可能出现血压剧烈波动、心律失常或心肌缺血，甚至需要调整手术时机",
+      "recommendation": "由麻醉医生结合原始心电图和心内科会诊意见复核，必要时完善心脏超声或动态心电图，据此调整麻醉药物选择和监测级别",
       "priority": "高",
       "source_refs": [
-        "风险画像-循环维度 RULE-CIRCULATION-004",
-        "麻醉方案-术前准备项-心内科会诊",
-        "麻醉方案-监测项-强化循环功能监测"
+        "RULE-CIRCULATION-004",
+        "anesthesia_plan.review_focus[0]"
       ],
-      "confirmation_question": "请确认该患者心电图是否存在临床意义的异常？若有，心内科会诊结论及围术期心血管事件风险分层是什么？",
+      "confirmation_question": "该患者心电图异常的确切性质是什么？是否需要术前加做心脏超声或动态心电图？会诊结果是否允许按常规方案进行麻醉？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -44,17 +51,17 @@
     {
       "id": "IND-002",
       "category": "监测与用药",
-      "indicator": "有创动脉血压监测的指征及时机",
-      "observed_value": "麻醉方案建议“可考虑行有创动脉血压持续监测”，但明确注明“若心电图实际为正常变异且心内科会诊确认无病理意义，可调整为每1-2分钟自动无创血压测量”。目前心电图状态存在冲突，故有创监测指征未定。",
+      "indicator": "血氧饱和度（SpO₂）",
+      "observed_value": "缺失/未记录",
       "abnormality": "信息缺失",
-      "anesthesia_risk": "若无需有创监测而置入动脉导管，会增加穿刺相关并发症（血肿、缺血）和感染风险；若确实存在循环不稳风险却仅采用无创监测，可能延迟发现气腹、体位、麻醉引起的低血压或心肌缺血，导致处理不及时。",
-      "recommendation": "待心电图问题澄清后，依据心内科会诊意见和患者高血压控制情况、心功能状况决定。若存在高风险，应于麻醉诱导前完成有创动脉穿刺；若为低风险，可仅用无创并按需备用转换。",
+      "anesthesia_risk": "无法完整评估呼吸储备，术中气腹和头高位可能导致通气受限而未能及时发现低氧血症",
+      "recommendation": "术前补测SpO₂，必要时行动脉血气分析；术中持续SpO₂监测",
       "priority": "高",
       "source_refs": [
-        "麻醉方案-监测项-强化循环功能监测",
-        "风险画像-循环维度"
+        "risk_portrait.missing_information",
+        "anesthesia_plan.sections.monitoring[0]"
       ],
-      "confirmation_question": "结合心内科会诊结果，术中是否需要建立有创动脉血压监测？如需，置管时机和部位？",
+      "confirmation_question": "患者基线SpO₂是多少？是否需要术前动脉血气分析？术中SpO₂监测方案是否已纳入？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -66,19 +73,18 @@
     },
     {
       "id": "IND-003",
-      "category": "代谢",
-      "indicator": "空腹血糖6.18 mmol/L的临床意义与围术期处理",
-      "observed_value": "空腹血糖6.18 mmol/L，风险画像判定为代谢风险中，麻醉方案建议术中间断血糖监测，目标7.8-10.0 mmol/L，但未明确是否需进一步诊断或术前降糖干预。",
-      "abnormality": "需关注",
-      "anesthesia_risk": "若患者为未诊断的糖尿病或糖耐量减退，手术应激可能引发显著高血糖（>13.9 mmol/L），增加渗透性脱水、电解质紊乱、感染与伤口愈合不良风险；术中或术后控糖过严又可能诱发低血糖，尤其麻醉状态下不易察觉。",
-      "recommendation": "1. 酌情检测糖化血红蛋白（HbA1c）或行口服葡萄糖耐量试验，以明确糖代谢异常状态。2. 若确认糖尿病前期或糖尿病，需与内分泌科协商术前血糖优化方案。3. 术中严格执行每1-2小时血糖监测，并备好短效胰岛素及葡萄糖，避免血糖大幅波动。",
-      "priority": "中",
+      "category": "患者特征",
+      "indicator": "围术期降压药管理",
+      "observed_value": "高血压1级低危，但用药史未记录",
+      "abnormality": "信息缺失",
+      "anesthesia_risk": "无法判断ACEI/ARB等药物是否继续使用，麻醉诱导可能发生低血压或高血压危象",
+      "recommendation": "详细核对降压药名称、剂量及末次服药时间，并由麻醉医生制定围术期继续或停用方案",
+      "priority": "高",
       "source_refs": [
-        "风险画像-代谢维度 RULE-METABOLISM-002",
-        "麻醉方案-监测项-术中间断血糖监测",
-        "麻醉方案-术前准备项-代谢状态优化"
+        "risk_portrait.patient_overview.medication_history",
+        "anesthesia_plan.review_focus[2]"
       ],
-      "confirmation_question": "空腹血糖6.18 mmol/L是否需要进一步内分泌评估或术前降糖干预？术中血糖控制目标是否维持7.8-10.0 mmol/L？",
+      "confirmation_question": "患者目前正在服用何种降压药？末次服药时间是什么？围术期是否继续使用？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -91,17 +97,107 @@
     {
       "id": "IND-004",
       "category": "患者特征",
-      "indicator": "术前血压控制水平与氨氯地平服药方案",
-      "observed_value": "患者有原发性高血压（1级低危），规律服用苯磺酸氨氯地平5mg qd，但未提供近期血压数值。麻醉方案推荐手术当日清晨照常服药，并建议术前测量血压记录。",
-      "abnormality": "信息缺失",
-      "anesthesia_risk": "若术前血压控制不佳（如>180/110 mmHg），可能增加心肌氧耗、诱发脑血管意外或肾损伤，甚至需延迟手术；若继续服用氨氯地平而血压已偏低，与麻醉药物协同可能导致诱导后严重低血压。",
-      "recommendation": "1. 术前访视时务必测量并记录血压，核对日常血压控制情况。2. 若血压在理想范围（<140/90 mmHg），按方案服药。3. 若明显升高或降低，需考虑推迟手术或调整降压方案，并备好短效升压/降压药物。",
+      "indicator": "空腹血糖及围术期血糖监测",
+      "observed_value": "6.18 mmol/L",
+      "abnormality": "需关注",
+      "anesthesia_risk": "手术应激可致血糖异常，增加感染及神经系统并发症风险，也可能发生低血糖",
+      "recommendation": "术中及术后定期监测血糖，目标7.8-10.0 mmol/L；如明显升高，由专科指导胰岛素调整",
       "priority": "中",
       "source_refs": [
-        "麻醉方案-术前准备项-血压管理与服药延续",
-        "麻醉方案-用药注意事项-麻醉诱导与维持药物选择"
+        "RULE-METABOLISM-002",
+        "anesthesia_plan.sections.monitoring[2]"
       ],
-      "confirmation_question": "患者目前血压控制情况如何？氨氯地平是否按方案于手术当日清晨服用？",
+      "confirmation_question": "围术期血糖监测频次和目标范围是否确认？是否需要术前复查空腹血糖？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-005",
+      "category": "麻醉方式",
+      "indicator": "困难气道评估补充指标",
+      "observed_value": "Mallampati II级；张口度、颈部活动度、甲颏距离未记录",
+      "abnormality": "信息缺失",
+      "anesthesia_risk": "存在未识别的困难气道风险，全麻诱导后插管困难将威胁安全",
+      "recommendation": "补充气道评估并确认禁食状态，必要时准备可视喉镜等工具",
+      "priority": "中",
+      "source_refs": [
+        "RULE-AIRWAY-002",
+        "anesthesia_plan.sections.preoperative_preparation[3]"
+      ],
+      "confirmation_question": "患者张口度、颈部活动度、甲颏距离是否正常？是否已确认术前禁食禁饮时间？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-006",
+      "category": "术后恢复",
+      "indicator": "NSAIDs术后镇痛可行性",
+      "observed_value": "方案建议对乙酰氨基酚为基础，必要时联用NSAIDs；患者有高血压和心电图异常",
+      "abnormality": "需关注",
+      "anesthesia_risk": "NSAIDs可能引起血压升高、体液潴留，并潜在增加心血管事件风险",
+      "recommendation": "权衡NSAIDs风险效益，优先考虑对乙酰氨基酚和局部阻滞，避免合并使用增加心血管风险的镇痛药",
+      "priority": "中",
+      "source_refs": [
+        "anesthesia_plan.sections.postoperative_analgesia[0]"
+      ],
+      "confirmation_question": "该患者是否可以使用NSAIDs？若禁用，术后镇痛替代方案（如弱阿片类或加巴喷丁等）如何选择？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-007",
+      "category": "患者特征",
+      "indicator": "首次麻醉反应监测",
+      "observed_value": "无既往麻醉史",
+      "abnormality": "需关注",
+      "anesthesia_risk": "首次麻醉患者可能发生罕见药物不良反应或意外气道事件",
+      "recommendation": "术前详细询问家族史和过敏史，准备恶性高热治疗药物（如丹曲林）及困难气道工具",
+      "priority": "中",
+      "source_refs": [
+        "risk_portrait.patient_overview.previous_anesthesia"
+      ],
+      "confirmation_question": "患者家族中是否有麻醉相关并发症史？是否需进行恶性高热易感性筛查？",
+      "doctor_confirmation": {
+        "status": "pending",
+        "decision": null,
+        "reviewer_name": null,
+        "reviewer_id": null,
+        "comments": null,
+        "confirmed_at": null
+      }
+    },
+    {
+      "id": "IND-008",
+      "category": "手术风险",
+      "indicator": "气腹与体位对循环的影响",
+      "observed_value": "腹腔镜胆囊切除术需气腹及头高位，患者循环风险高",
+      "abnormality": "需关注",
+      "anesthesia_risk": "气腹增加腹内压，减少静脉回流，头高位进一步降低前负荷，可能诱发低血压或心肌缺血",
+      "recommendation": "术中与外科沟通气腹压力，采用等幅通气和适当补液，必要时使用血管活性药物维持冠脉灌注",
+      "priority": "中",
+      "source_refs": [
+        "anesthesia_plan.sections.anesthesia_method[0].cautions",
+        "anesthesia_plan.sections.monitoring[1]"
+      ],
+      "confirmation_question": "是否需要向外科建议降低气腹压力或调整体位？术中血流动力学目标（平均动脉压范围）是什么？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -113,9 +209,9 @@
     }
   ],
   "statistics": {
-    "total": 4,
-    "high_priority": 2,
-    "pending": 4,
+    "total": 8,
+    "high_priority": 3,
+    "pending": 8,
     "confirmed": 0,
     "adjustment_required": 0,
     "not_applicable": 0
@@ -123,8 +219,8 @@
   "disclaimer": "本结果用于麻醉方案风险审核辅助，每项指标均须由麻醉医生结合原始资料确认，不构成医嘱。",
   "trace": {
     "mode": "llm_generated",
-    "source_risk_generated_at": "2026-07-31T08:08:31.386799+00:00",
-    "source_plan_generated_at": "2026-07-31T08:09:45.087663+00:00",
-    "generated_at": "2026-07-31T08:10:44.450423+00:00"
+    "source_risk_generated_at": "2026-08-11T03:30:48.713925+00:00",
+    "source_plan_generated_at": "2026-08-11T03:31:57.012159+00:00",
+    "generated_at": "2026-08-11T03:33:24.037825+00:00"
   }
 }

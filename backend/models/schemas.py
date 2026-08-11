@@ -137,3 +137,38 @@ class TrainingCaseDetailResponse(BaseModel):
 
 class TrainingEvaluationResponse(BaseModel):
     report: dict
+
+class ManagedTrainingOption(BaseModel):
+    id: str = Field(min_length=1, max_length=20)
+    text: str = Field(min_length=1, max_length=1000)
+    score: int = Field(ge=0, le=1000)
+    critical_error: bool = False
+    feedback: str = Field(min_length=1, max_length=2000)
+
+class ManagedTrainingQuestion(BaseModel):
+    id: str = Field(min_length=1, max_length=40)
+    prompt: str = Field(min_length=1, max_length=1000)
+    dimension: str = Field(min_length=1, max_length=100)
+    max_score: int = Field(gt=0, le=1000)
+    recommended_option: str = Field(min_length=1, max_length=20)
+    options: List[ManagedTrainingOption] = Field(min_length=2)
+
+class ManagedTrainingCaseUpdate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    category: str = Field(min_length=1, max_length=100)
+    difficulty: str = Field(min_length=1, max_length=20)
+    estimated_minutes: int = Field(ge=1, le=180)
+    focus: List[str] = Field(min_length=1)
+    patient_profile: str = Field(min_length=1, max_length=4000)
+    initial_assessment: str = Field(min_length=1, max_length=4000)
+    publication_status: str = Field(min_length=1, max_length=20)
+    questions: List[ManagedTrainingQuestion] = Field(min_length=1)
+
+class ManagementClinicalCaseListResponse(BaseModel):
+    cases: List[dict]
+
+class ManagementTrainingCaseListResponse(BaseModel):
+    cases: List[dict]
+
+class ManagementTrainingCaseResponse(BaseModel):
+    case: dict
