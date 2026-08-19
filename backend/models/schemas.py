@@ -172,3 +172,32 @@ class ManagementTrainingCaseListResponse(BaseModel):
 
 class ManagementTrainingCaseResponse(BaseModel):
     case: dict
+
+
+class KnowledgeDocumentBase(BaseModel):
+    """管理端维护的模块二知识条目。"""
+
+    title: str = Field(min_length=1, max_length=300)
+    content: str = Field(min_length=1, max_length=20000)
+    tags: List[str] = Field(min_length=1, max_length=30)
+    dimension: str = Field(min_length=1, max_length=100)
+    source: str = Field(min_length=1, max_length=500)
+    version: str = Field(min_length=1, max_length=50)
+
+
+class KnowledgeDocumentCreate(KnowledgeDocumentBase):
+    id: str = Field(min_length=1, max_length=100)
+
+
+class KnowledgeDocumentUpdate(KnowledgeDocumentBase):
+    pass
+
+
+class KnowledgeDocumentResponse(BaseModel):
+    document: dict
+
+
+class KnowledgeDocumentListResponse(BaseModel):
+    documents: List[dict]
+    dimensions: List[str]
+    referenced_document_count: int

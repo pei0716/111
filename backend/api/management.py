@@ -9,9 +9,14 @@ from models.schemas import (
     ManagementTrainingCaseListResponse,
     ManagementTrainingCaseResponse,
     ManagedTrainingCaseUpdate,
+    KnowledgeDocumentCreate,
+    KnowledgeDocumentListResponse,
+    KnowledgeDocumentResponse,
+    KnowledgeDocumentUpdate,
 )
 from services.training_service import training_service
 from services.file_service import file_storage_service
+from services.knowledge_service import knowledge_service
 
 router = APIRouter(prefix="/management", tags=["管理端"])
 
@@ -109,3 +114,41 @@ async def update_managed_training_case(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     return ManagementTrainingCaseResponse(case=case)
+
+
+@router.get("/knowledge", response_model=KnowledgeDocumentListResponse)
+async def list_knowledge_documents():
+    try:
+        return knowledge_service.list_documents()
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@router.post("/knowledge", response_model=KnowledgeDocumentResponse, status_code=201)
+async def create_knowledge_document(request: KnowledgeDocumentCreate):
+    try:
+        document = knowledge_service.create(request.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {"document": document}
+
+
+@router.put("/knowledge/{document_id}", response_model=KnowledgeDocumentResponse)
+async def update_knowledge_document(document_id: str, request: KnowledgeDocumentUpdate):
+    try:
+        document = knowledge_service.update(document_id, request.model_dump())
+    except KeyError:
+        raise HTTPException(status_code=404, detail="知识条目不存在")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    return {"document": document}
+
+
+@router.delete("/knowledge/{document_id}", status_code=204)
+async def delete_knowledge_document(document_id: str):
+    try:
+        knowledge_service.delete(document_id)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="知识条目不存在")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))

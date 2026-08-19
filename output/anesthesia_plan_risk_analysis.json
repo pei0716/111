@@ -2,43 +2,45 @@
   "schema_version": "1.0",
   "module": "麻醉方案风险识别与靶向关键指标分析模块",
   "positioning": "风险审核辅助",
-  "summary": "风险审核发现8项需麻醉医生确认的关键指标：1项方案冲突（心电图规则判定异常与原始描述正常矛盾），2项信息缺失（血氧饱和度、降压药用药史），5项需关注（空腹血糖、气道评估补充、NSAIDs镇痛风险、首次麻醉、气腹循环影响）。建议优先复核心电图以决定手术时机，并补充缺失信息后再最终确认麻醉方案。",
+  "summary": "风险审核摘要：患者为58岁女性，ASA II级，拟行腹腔镜胆囊切除术。总体风险中，主要关注点为术前降压药信息缺失、可疑非甾体抗炎药地美索酯片的真实类别、气道细节评估不足、空腹血糖轻度升高及PONV风险。麻醉方案建议全身麻醉气管内插管，标准监测加血糖监测。需重点确认可能导致麻醉方式、监测或用药调整的事项。",
   "screening_basis": {
     "anesthesia_methods": [
-      "气管插管全身麻醉",
-      "联合区域阻滞技术（TAP阻滞/切口浸润）"
+      "全身麻醉气管内插管",
+      "术中机械通气",
+      "必要时考虑声门上气道（以气管插管更稳妥）",
+      "标准监测+血糖监测"
     ],
     "patient_factors": [
-      "女性58岁",
-      "ASA II级",
-      "原发性高血压（1级，低危）",
-      "心电图异常（规则冲突）",
-      "空腹血糖6.18mmol/L轻度升高",
-      "Mallampati II级但气道评估不全",
-      "无既往麻醉史",
-      "血氧饱和度缺失"
+      "58岁女性，BMI 23.87",
+      "原发性高血压（具体降压药未记录）",
+      "Mallampati II级，气道其他指标未记录",
+      "空腹血糖6.18 mmol/L轻度升高",
+      "用药史含非甾体类抗炎药地美索酯片，类别待核实",
+      "PONV易感因素（女性、非吸烟、胆囊手术、阿片使用可能）"
     ],
     "surgery_factors": [
-      "腹腔镜胆囊切除术（气腹、头高位影响循环/呼吸）",
-      "术后恶心呕吐高危因素（女性、腹腔镜手术）",
-      "必要时术中情况调整"
+      "腹腔镜胆囊切除术，需CO2气腹",
+      "头高脚低位可能影响回心血量",
+      "必要时中转开腹风险",
+      "术后疼痛一般轻到中度但内脏痛、肩痛常见"
     ]
   },
   "indicators": [
     {
       "id": "IND-001",
-      "category": "患者特征",
-      "indicator": "心电图异常",
-      "observed_value": "规则判定为异常；原始描述为窦性心律、心电图正常、未见明确急性ST-T改变",
-      "abnormality": "方案冲突",
-      "anesthesia_risk": "潜在心脏疾病可能未被识别，麻醉诱导与维持期间可能出现血压剧烈波动、心律失常或心肌缺血，甚至需要调整手术时机",
-      "recommendation": "由麻醉医生结合原始心电图和心内科会诊意见复核，必要时完善心脏超声或动态心电图，据此调整麻醉药物选择和监测级别",
+      "category": "监测与用药",
+      "indicator": "具体降压药及术前血压控制水平",
+      "observed_value": "风险画像仅记录“原发性高血压”，未提供降压药名称、末次服药时间及近期血压数值。",
+      "abnormality": "信息缺失",
+      "anesthesia_risk": "无法评估降压药与麻醉药物相互作用，诱导期易发生低血压或血压剧烈波动；围术期继续或停用不当可致心肌缺血或脑血管事件。",
+      "recommendation": "术前核对降压药种类（ACEI/ARB、β受体阻滞剂、钙通道阻滞剂等）及末次服药时间，测量静息血压，根据药物类型决定是否继续服用；麻醉诱导时缓慢推注并备血管活性药。",
       "priority": "高",
       "source_refs": [
-        "RULE-CIRCULATION-004",
-        "anesthesia_plan.review_focus[0]"
+        "风险画像-患者用药史",
+        "麻醉方案-术前准备",
+        "麻醉方案-麻醉药物选择与循环管理"
       ],
-      "confirmation_question": "该患者心电图异常的确切性质是什么？是否需要术前加做心脏超声或动态心电图？会诊结果是否允许按常规方案进行麻醉？",
+      "confirmation_question": "请确认患者具体降压药名称、末次服药时间及术前血压控制水平，并决定术前是否停药？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -51,17 +53,18 @@
     {
       "id": "IND-002",
       "category": "监测与用药",
-      "indicator": "血氧饱和度（SpO₂）",
-      "observed_value": "缺失/未记录",
-      "abnormality": "信息缺失",
-      "anesthesia_risk": "无法完整评估呼吸储备，术中气腹和头高位可能导致通气受限而未能及时发现低氧血症",
-      "recommendation": "术前补测SpO₂，必要时行动脉血气分析；术中持续SpO₂监测",
+      "indicator": "地美索酯片的真实药物类别与围术期用药策略",
+      "observed_value": "风险画像记录为“非甾体类抗炎药地美索酯片 5 mg 每日1次”，但该药名并非常见NSAID，方案提示需核实其真实类别（镇咳/镇痛属性）。",
+      "abnormality": "方案冲突",
+      "anesthesia_risk": "若误按NSAID处理，可能忽略其真实药物相互作用（如镇咳药的中枢抑制作用），也可在术后叠加NSAIDs导致胃、肾、血小板功能风险。",
+      "recommendation": "调阅药品说明书或药物记录，确认地美索酯片实际成分；若确为非甾体抗炎药，评估与术后其他NSAIDs/镇痛药的叠加风险；若为其他类别，调整围术期用药说明。",
       "priority": "高",
       "source_refs": [
-        "risk_portrait.missing_information",
-        "anesthesia_plan.sections.monitoring[0]"
+        "风险画像-患者用药史",
+        "麻醉方案-术前准备",
+        "麻醉方案-非甾体抗炎药/镇痛药的相互作用"
       ],
-      "confirmation_question": "患者基线SpO₂是多少？是否需要术前动脉血气分析？术中SpO₂监测方案是否已纳入？",
+      "confirmation_question": "地美索酯片的实际药物类别是什么？围术期应继续、停用还是调整为其他药物？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -74,17 +77,18 @@
     {
       "id": "IND-003",
       "category": "患者特征",
-      "indicator": "围术期降压药管理",
-      "observed_value": "高血压1级低危，但用药史未记录",
+      "indicator": "气道评估细节（张口度、甲颏距离、颈部活动度）",
+      "observed_value": "Mallampati II级，未见张口度、甲颏距离、颈部活动度记录。",
       "abnormality": "信息缺失",
-      "anesthesia_risk": "无法判断ACEI/ARB等药物是否继续使用，麻醉诱导可能发生低血压或高血压危象",
-      "recommendation": "详细核对降压药名称、剂量及末次服药时间，并由麻醉医生制定围术期继续或停用方案",
+      "anesthesia_risk": "Mallampati II级不能完全排除困难气道；腹腔镜气腹及中转开腹可能增加气道管理难度，未充分评估可能导致插管失败或通气困难。",
+      "recommendation": "补充测量张口度、甲颏距离、颈部活动度，必要时行上唇咬合试验；准备常规困难气道工具如喉罩、可视喉镜等，明确插管预案。",
       "priority": "高",
       "source_refs": [
-        "risk_portrait.patient_overview.medication_history",
-        "anesthesia_plan.review_focus[2]"
+        "风险画像-气道维度",
+        "麻醉方案-术前准备",
+        "麻醉方案-麻醉方式"
       ],
-      "confirmation_question": "患者目前正在服用何种降压药？末次服药时间是什么？围术期是否继续使用？",
+      "confirmation_question": "除Mallampati II级外，患者的张口度、甲颏距离、颈部活动度是否正常？是否需要进一步评估困难气道？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -96,18 +100,19 @@
     },
     {
       "id": "IND-004",
-      "category": "患者特征",
-      "indicator": "空腹血糖及围术期血糖监测",
-      "observed_value": "6.18 mmol/L",
+      "category": "监测与用药",
+      "indicator": "空腹血糖升高及术中血糖管理方案",
+      "observed_value": "空腹血糖6.18 mmol/L（略高于正常上限6.1），未记录HbA1c及降糖药使用情况；方案建议术中目标血糖7.8-10.0 mmol/L。",
       "abnormality": "需关注",
-      "anesthesia_risk": "手术应激可致血糖异常，增加感染及神经系统并发症风险，也可能发生低血糖",
-      "recommendation": "术中及术后定期监测血糖，目标7.8-10.0 mmol/L；如明显升高，由专科指导胰岛素调整",
+      "anesthesia_risk": "围术期应激可致血糖进一步升高，高血糖增加感染和手术并发症风险；若使用胰岛素需警惕低血糖。",
+      "recommendation": "结合手术安排决定是否补查HbA1c；术中采用标准监测加血糖仪定期监测，按目标血糖7.8-10.0 mmol/L管理，必要时小剂量胰岛素并复测。",
       "priority": "中",
       "source_refs": [
-        "RULE-METABOLISM-002",
-        "anesthesia_plan.sections.monitoring[2]"
+        "风险画像-代谢维度",
+        "麻醉方案-监测项目",
+        "麻醉方案-围术期血糖管理"
       ],
-      "confirmation_question": "围术期血糖监测频次和目标范围是否确认？是否需要术前复查空腹血糖？",
+      "confirmation_question": "患者空腹血糖6.18 mmol/L结合临床，是否需要补查HbA1c？术中血糖监测频率及胰岛素备用方案如何安排？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -119,18 +124,19 @@
     },
     {
       "id": "IND-005",
-      "category": "麻醉方式",
-      "indicator": "困难气道评估补充指标",
-      "observed_value": "Mallampati II级；张口度、颈部活动度、甲颏距离未记录",
-      "abnormality": "信息缺失",
-      "anesthesia_risk": "存在未识别的困难气道风险，全麻诱导后插管困难将威胁安全",
-      "recommendation": "补充气道评估并确认禁食状态，必要时准备可视喉镜等工具",
+      "category": "术后恢复",
+      "indicator": "PONV风险与预防方案",
+      "observed_value": "女性58岁、非吸烟、腹腔镜胆囊手术、围术期可能使用阿片类镇痛；无麻醉史，无既往PONV记录。",
+      "abnormality": "需关注",
+      "anesthesia_risk": "PONV风险因素叠加，术后恶心呕吐可导致电解质紊乱、误吸、伤口裂开，影响恢复。",
+      "recommendation": "采用多模式预防，如5-HT3拮抗剂联合小剂量地塞米松；术后按需止吐，避免重复给药超过推荐间隔；注意地塞米松对血糖影响。",
       "priority": "中",
       "source_refs": [
-        "RULE-AIRWAY-002",
-        "anesthesia_plan.sections.preoperative_preparation[3]"
+        "风险画像-术后恢复维度",
+        "麻醉方案-PONV预防药物",
+        "麻醉方案-术后镇痛监测"
       ],
-      "confirmation_question": "患者张口度、颈部活动度、甲颏距离是否正常？是否已确认术前禁食禁饮时间？",
+      "confirmation_question": "请确认患者PONV风险等级并选择预防方案？是否同意在血糖监测下使用小剂量地塞米松？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -142,62 +148,19 @@
     },
     {
       "id": "IND-006",
-      "category": "术后恢复",
-      "indicator": "NSAIDs术后镇痛可行性",
-      "observed_value": "方案建议对乙酰氨基酚为基础，必要时联用NSAIDs；患者有高血压和心电图异常",
-      "abnormality": "需关注",
-      "anesthesia_risk": "NSAIDs可能引起血压升高、体液潴留，并潜在增加心血管事件风险",
-      "recommendation": "权衡NSAIDs风险效益，优先考虑对乙酰氨基酚和局部阻滞，避免合并使用增加心血管风险的镇痛药",
-      "priority": "中",
-      "source_refs": [
-        "anesthesia_plan.sections.postoperative_analgesia[0]"
-      ],
-      "confirmation_question": "该患者是否可以使用NSAIDs？若禁用，术后镇痛替代方案（如弱阿片类或加巴喷丁等）如何选择？",
-      "doctor_confirmation": {
-        "status": "pending",
-        "decision": null,
-        "reviewer_name": null,
-        "reviewer_id": null,
-        "comments": null,
-        "confirmed_at": null
-      }
-    },
-    {
-      "id": "IND-007",
-      "category": "患者特征",
-      "indicator": "首次麻醉反应监测",
-      "observed_value": "无既往麻醉史",
-      "abnormality": "需关注",
-      "anesthesia_risk": "首次麻醉患者可能发生罕见药物不良反应或意外气道事件",
-      "recommendation": "术前详细询问家族史和过敏史，准备恶性高热治疗药物（如丹曲林）及困难气道工具",
-      "priority": "中",
-      "source_refs": [
-        "risk_portrait.patient_overview.previous_anesthesia"
-      ],
-      "confirmation_question": "患者家族中是否有麻醉相关并发症史？是否需进行恶性高热易感性筛查？",
-      "doctor_confirmation": {
-        "status": "pending",
-        "decision": null,
-        "reviewer_name": null,
-        "reviewer_id": null,
-        "comments": null,
-        "confirmed_at": null
-      }
-    },
-    {
-      "id": "IND-008",
       "category": "手术风险",
-      "indicator": "气腹与体位对循环的影响",
-      "observed_value": "腹腔镜胆囊切除术需气腹及头高位，患者循环风险高",
+      "indicator": "腹腔镜气腹下的术中血压与循环管理",
+      "observed_value": "患者有原发性高血压，具体降压药未记录；气腹可增加腹压、体循环阻力，加上头高脚低位可影响回心血量。",
       "abnormality": "需关注",
-      "anesthesia_risk": "气腹增加腹内压，减少静脉回流，头高位进一步降低前负荷，可能诱发低血压或心肌缺血",
-      "recommendation": "术中与外科沟通气腹压力，采用等幅通气和适当补液，必要时使用血管活性药物维持冠脉灌注",
-      "priority": "中",
+      "anesthesia_risk": "气腹建立及头高位可能导致血压剧烈波动，高血压患者风险更高，甚至影响心肌氧供需平衡。",
+      "recommendation": "术前明确血压控制水平与降压药后，设定个体化术中血压目标；建立气腹时密切监测血压，备好血管活性药物和调整容量。",
+      "priority": "高",
       "source_refs": [
-        "anesthesia_plan.sections.anesthesia_method[0].cautions",
-        "anesthesia_plan.sections.monitoring[1]"
+        "风险画像-循环维度",
+        "麻醉方案-监测项目",
+        "麻醉方案-麻醉方式"
       ],
-      "confirmation_question": "是否需要向外科建议降低气腹压力或调整体位？术中血流动力学目标（平均动脉压范围）是什么？",
+      "confirmation_question": "针对气腹和头高位，设定的术中血压维持目标范围是多少？是否需要建立有创动脉血压监测？",
       "doctor_confirmation": {
         "status": "pending",
         "decision": null,
@@ -209,9 +172,9 @@
     }
   ],
   "statistics": {
-    "total": 8,
-    "high_priority": 3,
-    "pending": 8,
+    "total": 6,
+    "high_priority": 4,
+    "pending": 6,
     "confirmed": 0,
     "adjustment_required": 0,
     "not_applicable": 0
@@ -219,8 +182,8 @@
   "disclaimer": "本结果用于麻醉方案风险审核辅助，每项指标均须由麻醉医生结合原始资料确认，不构成医嘱。",
   "trace": {
     "mode": "llm_generated",
-    "source_risk_generated_at": "2026-08-11T03:30:48.713925+00:00",
-    "source_plan_generated_at": "2026-08-11T03:31:57.012159+00:00",
-    "generated_at": "2026-08-11T03:33:24.037825+00:00"
+    "source_risk_generated_at": "2026-08-12T01:32:34.170427+00:00",
+    "source_plan_generated_at": "2026-08-12T01:34:18.591544+00:00",
+    "generated_at": "2026-08-12T01:35:16.914983+00:00"
   }
 }

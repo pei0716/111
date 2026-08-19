@@ -6,18 +6,20 @@
     "sex": "女",
     "weight_kg": 61.0,
     "height_cm": 160.0,
-    "bmi": 23.8125,
+    "bmi": 23.87,
     "bmi_source": "原始数据",
     "asa_class": "II",
     "surgery_name": "腹腔镜胆囊切除术（必要时技术中情况调整）",
     "surgery_urgency": null,
     "underlying_diseases": [
-      "原发性高血压（1级，低危）"
+      "原发性高血压"
     ],
     "allergy_history": [
-      "否认明确药物、食物及乳胶过敏史"
+      "否认明确药物、食物及乳胶过敏史。"
     ],
-    "medication_history": [],
+    "medication_history": [
+      "非甾体类抗炎药地美索酯片 5 mg 每日 1 次"
+    ],
     "previous_anesthesia": {
       "had_anesthesia": false,
       "complications": "未记录严重过敏、恶性高热、困难苏醒或术后谵妄",
@@ -25,18 +27,18 @@
       "ponv": null
     }
   },
-  "overall_risk_level": "高",
+  "overall_risk_level": "中",
   "data_completeness": {
     "assessed_dimensions": 7,
     "total_dimensions": 7,
-    "status": "不完整"
+    "status": "完整"
   },
-  "summary": "总体风险等级为高。主要关注循环维度（心电图异常，需心内科会诊评估并加强术中监测），同时气道、代谢、术后恢复为中风险，呼吸、凝血、肝肾功能为低风险。资料局限为缺少血氧饱和度信息，可能影响呼吸风险完整评估。",
+  "summary": "总体风险等级为中。主要关注维度为气道、代谢和术后恢复（中风险）；循环、呼吸、凝血、肝肾功能为低风险。资料完整度7/7，无缺失信息。",
   "risk_dimensions": [
     {
       "dimension": "气道",
       "risk_level": "中",
-      "overview": "气道风险为中。Mallampati II级提示气道条件较好。需评估其他气道指标并准备常规气道管理工具。",
+      "overview": "气道条件较好，但需评估其他气道指标，准备常规气道管理工具",
       "findings": [
         {
           "rule_id": "RULE-AIRWAY-002",
@@ -54,18 +56,18 @@
     },
     {
       "dimension": "循环",
-      "risk_level": "高",
-      "overview": "循环风险为高。心电图显示窦性心律、心电图正常、未见明确急性ST-T改变，但规则判定为异常。需心内科会诊评估，术中加强心电监测。",
+      "risk_level": "低",
+      "overview": "心电图未见明显异常，循环系统风险较低",
       "findings": [
         {
-          "rule_id": "RULE-CIRCULATION-004",
-          "risk_level": "高",
+          "rule_id": "RULE-CIRCULATION-005",
+          "risk_level": "低",
           "evidence": {
-            "ecg_abnormal": "窦性心律；心电图正常；未见明确急性ST-T改变。"
+            "ecg_abnormal": "窦性心律；心电图正常；未见明确急性 ST - T 改变。"
           },
-          "advice": "心电图异常，需心内科会诊评估，术中加强心电监测",
+          "advice": "心电图未见明显异常，循环系统风险较低",
           "basis_ids": [
-            "RULE-CIRCULATION-004",
+            "RULE-CIRCULATION-005",
             "KB-CIRCULATION-003"
           ]
         }
@@ -74,7 +76,7 @@
     {
       "dimension": "呼吸",
       "risk_level": "低",
-      "overview": "呼吸风险为低。呼吸频率为18次/分，属于正常范围。但血氧饱和度缺失，呼吸系统评估资料不完全。",
+      "overview": "呼吸频率正常，呼吸系统风险较低",
       "findings": [
         {
           "rule_id": "RULE-RESPIRATION-004",
@@ -93,7 +95,7 @@
     {
       "dimension": "凝血",
       "risk_level": "低",
-      "overview": "凝血风险为低。INR 1.02，血小板计数226×10⁹/L，均在正常范围。出血风险较低。",
+      "overview": "凝血功能正常，出血风险较低",
       "findings": [
         {
           "rule_id": "RULE-COAGULATION-005",
@@ -114,7 +116,7 @@
     {
       "dimension": "代谢",
       "risk_level": "中",
-      "overview": "代谢风险为中。空腹血糖6.18mmol/L，轻度升高。需监测血糖，术中目标血糖7.8-10.0mmol/L。",
+      "overview": "空腹血糖轻度升高，需监测血糖，术中目标血糖7.8-10.0mmol/L",
       "findings": [
         {
           "rule_id": "RULE-METABOLISM-002",
@@ -133,7 +135,7 @@
     {
       "dimension": "肝肾功能",
       "risk_level": "低",
-      "overview": "肝肾功能风险为低。ALT 32U/L，肌酐67μmol/L，均在正常范围。药物代谢和排泄风险较低。",
+      "overview": "肝肾功能正常，药物代谢和排泄风险较低",
       "findings": [
         {
           "rule_id": "RULE-LIVER-005",
@@ -154,7 +156,7 @@
     {
       "dimension": "术后恢复",
       "risk_level": "中",
-      "overview": "术后恢复风险为中。ASA分级II级，提示需加强术后监测。注意并发症预防。",
+      "overview": "ASA分级II级，术后需加强监测，注意并发症预防",
       "findings": [
         {
           "rule_id": "RULE-RECOVERY-002",
@@ -171,9 +173,7 @@
       ]
     }
   ],
-  "missing_information": [
-    "血氧饱和度"
-  ],
+  "missing_information": [],
   "knowledge_sources": [
     {
       "id": "KB-AIRWAY-001",
@@ -248,7 +248,6 @@
     "llm_error": null,
     "matched_rule_ids": [
       "RULE-AIRWAY-002",
-      "RULE-CIRCULATION-004",
       "RULE-CIRCULATION-005",
       "RULE-RESPIRATION-004",
       "RULE-COAGULATION-005",
@@ -258,6 +257,6 @@
       "RULE-RECOVERY-002",
       "RULE-RECOVERY-004"
     ],
-    "generated_at": "2026-08-11T03:30:48.713925+00:00"
+    "generated_at": "2026-08-12T01:32:34.170427+00:00"
   }
 }

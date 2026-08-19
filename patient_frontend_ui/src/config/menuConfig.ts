@@ -68,10 +68,18 @@ export const training_menu_items: MenuItemConfig[] = [
 export const management_menu_items: MenuItemConfig[] = [
   {
     id: 'management-home',
-    label: '管理端概览',
+    label: '病例数据管理',
     icon: 'Setting',
     route: '/management',
     order: 1,
+    visible: true
+  },
+  {
+    id: 'management-knowledge',
+    label: '知识库维护',
+    icon: 'Collection',
+    route: '/management/knowledge',
+    order: 2,
     visible: true
   }
 ]

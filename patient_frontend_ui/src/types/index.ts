@@ -466,3 +466,24 @@ export interface ManagementClinicalCase {
   has_plan_risk_analysis: boolean
   has_consent_conversation: boolean
 }
+
+export interface KnowledgeDocument {
+  id: string
+  title: string
+  content: string
+  tags: string[]
+  dimension: string
+  source: string
+  version: string
+  referenced?: boolean
+  reference_count?: number
+}
+
+export interface KnowledgeDocumentPayload {
+  title: string
+  content: string
+  tags: string[]
+  dimension: string
+  source: string
+  version: string
+}

@@ -1,5 +1,5 @@
 import { api_service } from './api'
-import type { ManagedTrainingCase, ManagementClinicalCase } from '@/types'
+import type { ManagedTrainingCase, ManagementClinicalCase, KnowledgeDocument, KnowledgeDocumentPayload } from '@/types'
 
 export class ManagementService {
   static async listClinicalCases(): Promise<{ cases: ManagementClinicalCase[] }> {
@@ -18,5 +18,30 @@ export class ManagementService {
       `/management/training-cases/${case_id}`,
       case_data
     )
+  }
+
+  static async listKnowledge(): Promise<{
+    documents: KnowledgeDocument[]
+    dimensions: string[]
+    referenced_document_count: number
+  }> {
+    return api_service.get('/management/knowledge')
+  }
+
+  static async createKnowledge(
+    document: KnowledgeDocument & KnowledgeDocumentPayload
+  ): Promise<{ document: KnowledgeDocument }> {
+    return api_service.post('/management/knowledge', document)
+  }
+
+  static async updateKnowledge(
+    id: string,
+    document: KnowledgeDocumentPayload
+  ): Promise<{ document: KnowledgeDocument }> {
+    return api_service.put(`/management/knowledge/${encodeURIComponent(id)}`, document)
+  }
+
+  static async deleteKnowledge(id: string): Promise<void> {
+    await api_service.delete(`/management/knowledge/${encodeURIComponent(id)}`)
   }
 }

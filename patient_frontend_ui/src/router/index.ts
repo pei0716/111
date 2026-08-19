@@ -60,6 +60,11 @@ const routes: RouteRecordRaw[] = [
     path: '/management', name: 'ManagementHome',
     component: () => import('@/views/ManagementHomeView.vue'),
     meta: { title: '管理端 - 麻醉科围术期智能辅助决策与培训系统', role: 'management' }
+  },
+  {
+    path: '/management/knowledge', name: 'ManagementKnowledge',
+    component: () => import('@/views/ManagementKnowledgeView.vue'),
+    meta: { title: '知识库维护 - 麻醉科围术期智能辅助决策与培训系统', role: 'management' }
   }
 ]
 
