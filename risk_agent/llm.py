@@ -1,6 +1,6 @@
 """基于 OpenAI SDK 的大模型访问层。
 
-调用参数与项目根目录 ``llm_test.py`` 中已调通的 Chat Completions demo 保持一致。
+调用参数通过环境变量配置，兼容 OpenAI Chat Completions 接口。
 SDK 延迟导入，未启用大模型时不会成为纯规则流程的硬依赖。
 """
 
@@ -73,7 +73,7 @@ class OpenAICompatibleClient:
 
     @classmethod
     def from_env(cls) -> "OpenAICompatibleClient":
-        """读取与 ``llm_test.py`` 相同的三个必需环境变量。"""
+        """从环境变量读取模型服务连接参数。"""
         thinking = os.environ.get("LLM_ENABLE_THINKING", "true").strip().lower()
         if thinking not in {"true", "false", "1", "0", "yes", "no"}:
             raise ValueError("LLM_ENABLE_THINKING 必须是 true 或 false")

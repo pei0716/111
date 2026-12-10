@@ -1,3 +1,29 @@
+# ===== Python =====
 backend/venv/
+venv/
+.venv/
 **/__pycache__/
 *.py[cod]
+*.egg-info/
+
+# ===== 运行时数据（患者病历等，禁止提交）=====
+backend/storage/
+backend/logs/
+*.log
+logs/
+
+# ===== 环境变量与本地配置 =====
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# ===== 临时文件与系统垃圾 =====
+output/
+.arts/
+.vscode/
+.DS_Store
+Thumbs.db
+*.sqlite3
+*.db

@@ -10,7 +10,7 @@
 python -m risk_agent output/preoperative_assessment.json -o output/risk_portrait.json
 ```
 
-需要大模型增强摘要时，先安装依赖，并设置与根目录 `llm_test.py` 相同的环境变量：
+需要大模型增强摘要时，先安装依赖，并设置 OpenAI 兼容模型环境变量：
 
 ```powershell
 python -m pip install -r requirements.txt
